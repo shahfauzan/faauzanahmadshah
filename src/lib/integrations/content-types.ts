@@ -13,6 +13,15 @@ export interface YouTubeVideoItem {
   isShort?: boolean;
 }
 
+export interface YouTubeChannelInfo {
+  id: string;
+  title: string;
+  description: string;
+  thumbnailUrl: string;
+  subscriberCount?: number;
+  videoCount?: number;
+}
+
 export interface ContentFeedResult<T> {
   brand: Extract<BrandOwnership, 'creator' | 'farm-family'>;
   platform: 'youtube' | 'instagram' | 'tiktok';

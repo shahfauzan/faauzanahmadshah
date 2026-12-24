@@ -15,8 +15,8 @@ export interface YouTubeFeedConfig {
   brand: Extract<BrandOwnership, 'creator' | 'farm-family'>;
   channelName: string;
   channelUrl: string;
-  /** Verified UC... channel ID (required for official YouTube Atom RSS feed or Data API). */
-  channelId: string | null;
+  /** Optional channel ID for legacy, non-backend display modes. */
+  channelId?: string | null;
   /** Optional server-side API route (e.g. Cloudflare Worker / serverless endpoint). */
   backendEndpoint?: string;
 }
@@ -24,7 +24,7 @@ export interface YouTubeFeedConfig {
 export function getInitialYouTubeFeedState(
   config: YouTubeFeedConfig
 ): ContentFeedResult<YouTubeVideoItem> {
-  if (!config.channelId && !config.backendEndpoint) {
+  if (!config.backendEndpoint) {
     return {
       brand: config.brand,
       platform: 'youtube',
@@ -33,7 +33,7 @@ export function getInitialYouTubeFeedState(
       items: [],
       profileUrl: config.channelUrl,
       message:
-        'Live video retrieval requires a verified YouTube channel ID (UC...) or a backend YouTube Data API v3 endpoint. No placeholder videos are shown.',
+        'Live video retrieval is waiting for the server-side YouTube feed endpoint. No placeholder videos are shown.',
     };
   }
 
@@ -49,16 +49,7 @@ export function getInitialYouTubeFeedState(
     };
   }
 
-  return {
-    brand: config.brand,
-    platform: 'youtube',
-    integrationStatus: 'Public data available',
-    state: 'empty',
-    items: [],
-    profileUrl: config.channelUrl,
-    message:
-      'Channel ID is configured, awaiting server-side feed sync to display published videos and Shorts.',
-  };
+  return { brand: config.brand, platform: 'youtube', integrationStatus: 'Not yet integrated', state: 'deferred', items: [], profileUrl: config.channelUrl, message: 'Live video retrieval is waiting for the server-side YouTube feed endpoint.' };
 }
 
 /**

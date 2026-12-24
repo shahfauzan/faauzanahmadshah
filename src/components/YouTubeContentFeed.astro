@@ -6,6 +6,7 @@ interface Props {
   channelName: string;
   channelHandle: string;
   feed: ContentFeedResult<YouTubeVideoItem>;
+  backendEndpoint?: string;
   heading?: string;
   description?: string;
 }
@@ -14,6 +15,7 @@ const {
   channelName,
   channelHandle,
   feed,
+  backendEndpoint,
   heading = 'Latest YouTube Content',
   description = 'Recent videos and Shorts published on this channel.',
 } = Astro.props;
@@ -26,7 +28,7 @@ const statusStyles: Record<IntegrationStatus, string> = {
 };
 ---
 
-<section class="glass-card rounded-[24px] p-6 sm:p-8" data-youtube-feed={feed.brand}>
+<section class="glass-card rounded-[24px] p-6 sm:p-8" data-youtube-feed={feed.brand} data-endpoint={backendEndpoint} data-channel-name={channelName}>
   <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-5 mb-6">
     <div class="min-w-0">
       <div class="flex flex-wrap items-center gap-2.5 mb-2">
@@ -60,6 +62,7 @@ const statusStyles: Record<IntegrationStatus, string> = {
     )}
   </div>
 
+  <div data-youtube-content>
   <!-- Loading State -->
   {feed.state === 'loading' && (
     <div
@@ -177,4 +180,101 @@ const statusStyles: Record<IntegrationStatus, string> = {
       )}
     </div>
   )}
+  </div>
 </section>
+
+<script>
+  import type { YouTubeChannelInfo, YouTubeVideoItem } from '../lib/integrations/content-types';
+  import { isValidYouTubeUrl } from '../lib/integrations/youtube-feed';
+
+  interface FeedResponse {
+    channel: YouTubeChannelInfo;
+    videos: YouTubeVideoItem[];
+  }
+
+  const make = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: string) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    return element;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-youtube-feed][data-endpoint]').forEach(async (feed) => {
+    const endpoint = feed.dataset.endpoint;
+    const content = feed.querySelector<HTMLElement>('[data-youtube-content]');
+    if (!endpoint || !content) return;
+
+    try {
+      const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('The YouTube feed is temporarily unavailable. Please visit the channel directly.');
+      const data = (await response.json()) as FeedResponse;
+      if (!data.channel || !Array.isArray(data.videos)) throw new Error('The YouTube feed returned an invalid response.');
+
+      const channelSummary = make('div', 'flex items-center gap-3 mb-5');
+      if (data.channel.thumbnailUrl) {
+        const avatar = make('img', 'w-11 h-11 rounded-full object-cover border border-white/10');
+        avatar.src = data.channel.thumbnailUrl;
+        avatar.alt = '';
+        avatar.loading = 'lazy';
+        channelSummary.append(avatar);
+      }
+      const details = make('div', 'min-w-0');
+      const title = make('p', 'text-light text-sm font-bold');
+      title.textContent = data.channel.title;
+      details.append(title);
+      if (typeof data.channel.subscriberCount === 'number') {
+        const subscribers = make('p', 'text-subtle text-xs');
+        subscribers.textContent = `${new Intl.NumberFormat('en-US').format(data.channel.subscriberCount)} subscribers`;
+        details.append(subscribers);
+      }
+      channelSummary.append(details);
+
+      if (data.videos.length === 0) {
+        const empty = make('p', 'rounded-[16px] border border-white/[0.08] bg-white/[0.02] p-5 text-muted text-sm');
+        empty.textContent = 'No public videos are available on this channel yet.';
+        content.replaceChildren(channelSummary, empty);
+        return;
+      }
+
+      const grid = make('div', 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5');
+      for (const video of data.videos) {
+        if (!video.title || !video.thumbnailUrl || !isValidYouTubeUrl(video.watchUrl) || Number.isNaN(Date.parse(video.publishedAt))) continue;
+        const card = make('a', 'group rounded-[16px] overflow-hidden border border-white/[0.08] bg-white/[0.03] hover:border-orange-brand/50 transition-colors flex flex-col');
+        card.href = video.watchUrl;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', `Watch "${video.title}" on YouTube — opens in a new tab`);
+        const imageWrap = make('div', 'aspect-video bg-white/[0.04] overflow-hidden relative');
+        const image = make('img', 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]');
+        image.src = video.thumbnailUrl;
+        image.alt = video.title;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        imageWrap.append(image);
+        const body = make('div', 'p-4 flex-1 flex flex-col justify-between gap-2.5');
+        const textBlock = make('div');
+        const heading = make('h3', 'text-light font-bold text-sm sm:text-base leading-snug group-hover:text-orange-brand transition-colors line-clamp-2');
+        heading.textContent = video.title;
+        const dateLine = make('p', 'text-subtle text-xs mt-1.5');
+        const time = make('time');
+        time.dateTime = video.publishedAt;
+        time.textContent = new Date(video.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        dateLine.append(document.createTextNode(`${feed.dataset.channelName ?? data.channel.title} • `), time);
+        textBlock.append(heading, dateLine);
+        const watch = make('span', 'text-orange-brand text-xs font-bold');
+        watch.textContent = 'Watch on YouTube →';
+        body.append(textBlock, watch);
+        card.append(imageWrap, body);
+        grid.append(card);
+      }
+
+      content.replaceChildren(channelSummary, grid);
+    } catch (error) {
+      const box = make('div', 'rounded-[16px] border border-red-500/25 bg-red-500/[0.06] p-5');
+      box.setAttribute('role', 'alert');
+      const message = make('p', 'text-red-300 text-sm');
+      message.textContent = error instanceof Error ? error.message : 'Unable to load latest YouTube videos. Please visit the channel directly.';
+      box.append(message);
+      content.replaceChildren(box);
+    }
+  });
+</script>

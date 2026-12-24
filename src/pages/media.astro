@@ -8,11 +8,13 @@ import { brandStatistics } from '../config/brand-statistics';
 import { getInitialYouTubeFeedState } from '../lib/integrations/youtube-feed';
 
 const creatorStats = brandStatistics.find((g) => g.brandKey === 'creator');
+const youtubeFeedBaseUrl = import.meta.env.PUBLIC_YOUTUBE_FEED_URL?.replace(/\/$/, '');
+const creatorYouTubeEndpoint = youtubeFeedBaseUrl ? `${youtubeFeedBaseUrl}/api/youtube/creator` : undefined;
 const creatorYouTubeFeed = getInitialYouTubeFeedState({
   brand: 'creator',
   channelName: mediaBrand.name,
   channelUrl: mediaBrand.youtubeChannelUrl,
-  channelId: mediaBrand.youtubeChannelId,
+  backendEndpoint: creatorYouTubeEndpoint,
 });
 ---
 
@@ -48,6 +50,7 @@ const creatorYouTubeFeed = getInitialYouTubeFeedState({
       channelName={mediaBrand.name}
       channelHandle="@faauzanshahfiguringout"
       feed={creatorYouTubeFeed}
+      backendEndpoint={creatorYouTubeEndpoint}
       heading="Latest YouTube Videos & Shorts"
       description="Published videos and Shorts from the official Fauzan Shah | Figuring Out YouTube channel. Clicking any video opens the original YouTube content."
     />

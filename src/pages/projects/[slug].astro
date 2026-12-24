@@ -16,11 +16,13 @@ import { getInitialYouTubeFeedState } from '../../lib/integrations/youtube-feed'
 const farmFamilyStats = brandStatistics.find((g) => g.brandKey === 'farm-family');
 const farmFamilyYouTubeUrl =
   farmFamilySocialsConfig.profiles.find((p) => p.id === 'youtube')?.url ?? '';
+const youtubeFeedBaseUrl = import.meta.env.PUBLIC_YOUTUBE_FEED_URL?.replace(/\/$/, '');
+const farmFamilyYouTubeEndpoint = youtubeFeedBaseUrl ? `${youtubeFeedBaseUrl}/api/youtube/farm-family` : undefined;
 const farmFamilyYouTubeFeed = getInitialYouTubeFeedState({
   brand: 'farm-family',
   channelName: farmFamilySocialsConfig.brandName,
   channelUrl: farmFamilyYouTubeUrl,
-  channelId: farmFamilySocialsConfig.youtubeChannelId ?? null,
+  backendEndpoint: farmFamilyYouTubeEndpoint,
 });
 
 export function getStaticPaths() {
@@ -282,6 +284,7 @@ const hasExternalLinks = Boolean(
             channelName={farmFamilySocialsConfig.brandName}
             channelHandle="@farmfamilyapp"
             feed={farmFamilyYouTubeFeed}
+            backendEndpoint={farmFamilyYouTubeEndpoint}
             heading="Farm Family YouTube Channel"
             description="Product updates and content exclusively from @farmfamilyapp — kept separate from the Fauzan Shah | Figuring Out creator channel."
           />

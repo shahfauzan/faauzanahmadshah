@@ -1,0 +1,2 @@
+# Copy to .dev.vars locally and fill this from the Cloudflare secret store.
+YOUTUBE_API_KEY=

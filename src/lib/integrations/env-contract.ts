@@ -8,16 +8,16 @@ export const backendIntegrationRequirements: BackendRequirement[] = [
   {
     id: 'youtube-public-feed',
     platform: 'YouTube Data API v3',
-    purpose: 'Latest videos, Shorts, thumbnails, publication dates & public subscriber/view counts',
+    purpose: 'Public channel information, latest videos, thumbnails, publication dates & video URLs',
     scope: 'public_content',
-    status: 'Not yet integrated',
+    status: 'Public data available',
     requiredEnvVars: [
       'YOUTUBE_API_KEY',
       'CREATOR_YOUTUBE_CHANNEL_ID',
       'FARM_FAMILY_YOUTUBE_CHANNEL_ID',
     ],
     notes:
-      'Must be called from a backend/serverless proxy (or build-time script). Verify official UC... channel IDs for both @faauzanshahfiguringout and @farmfamilyapp.',
+      'The portfolio calls a Cloudflare Worker by brand route. The Worker reads its API key from a secret binding and channel IDs from separate configuration bindings; OAuth is not used.',
   },
   {
     id: 'youtube-private-analytics',
