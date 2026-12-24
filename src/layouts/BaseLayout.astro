@@ -1,0 +1,229 @@
+---
+import '../styles/global.css';
+import SocialIcons from '../components/SocialIcons.astro';
+import { WHATSAPP_URL, WHATSAPP_NUMBER } from '../data/socials';
+
+interface Props {
+  title?: string;
+  description?: string;
+  includePersonSchema?: boolean;
+  ogType?: 'website' | 'article';
+  fullWidth?: boolean;
+}
+
+const {
+  title,
+  description = 'Discover Faauzan Ahmad Shah — founder, developer and digital creator building projects, exploring technology, and documenting his journey.',
+  includePersonSchema = false,
+  ogType = 'website',
+  fullWidth = false,
+} = Astro.props;
+
+const pageTitle = title
+  ? `${title} | Faauzan Ahmad Shah`
+  : 'Faauzan Ahmad Shah | Founder, Developer & Digital Creator';
+
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || Astro.site?.toString() || 'https://fauzanshah.com';
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/media', label: 'Media' },
+  { href: '/build-in-public', label: 'Build in Public' },
+  { href: '/notes', label: 'Notes' },
+];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Faauzan Ahmad Shah',
+  jobTitle: 'Founder, Developer & Digital Creator',
+  description:
+    'Faauzan Ahmad Shah is a founder, developer, entrepreneur, and digital creator building Farm Family and documenting his journey through Faauzan Shah | Figuring Out.',
+  url: siteUrl,
+  sameAs: [
+    'https://www.instagram.com/fauzan_the_fear/',
+    'https://github.com/shahfauzan',
+  ],
+  knowsAbout: [
+    'Software Development',
+    'AgriTech',
+    'Product Building',
+    'AI Automation',
+    'Entrepreneurship',
+    'Digital Content Creation',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title="Faauzan Ahmad Shah — Notes" href="/rss.xml" />
+
+    <!-- OpenGraph / Twitter -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Faauzan Ahmad Shah" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Figma Fonts: K2D (wordmark) + Lato (UI, headings, body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=K2D:wght@700;800&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    {includePersonSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    )}
+  </head>
+  <body class="bg-obsidian text-light">
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/[0.06]">
+      <div class="mx-auto max-w-site px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+        <a
+          href="/"
+          class="font-logo font-bold text-2xl sm:text-[28px] tracking-wider logo-gradient shrink-0"
+          aria-label="Faauzan Ahmad Shah Home"
+        >
+          FAAUZAN
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-8 xl:gap-10 text-[16px]">
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === '/'
+                ? currentPath === '/'
+                : currentPath === link.href || currentPath.startsWith(link.href + '/');
+            return (
+              <a
+                href={link.href}
+                class={
+                  isActive
+                    ? 'text-orange-brand font-bold transition-colors'
+                    : 'text-muted font-medium hover:text-light transition-colors'
+                }
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/contact" class="btn-orange px-5 sm:px-7 py-2.5 text-sm sm:text-[15px] whitespace-nowrap">
+            Contact Me
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="lg:hidden p-2 rounded-[8px] border border-white/10 text-muted hover:text-light"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-white/[0.06] bg-obsidian px-5 py-4">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === '/'
+                ? currentPath === '/'
+                : currentPath === link.href || currentPath.startsWith(link.href + '/');
+            return (
+              <a
+                href={link.href}
+                class={
+                  isActive
+                    ? 'text-orange-brand font-bold py-1.5'
+                    : 'text-muted hover:text-light py-1.5'
+                }
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <main class={fullWidth ? 'flex-1 w-full' : 'flex-1 w-full mx-auto max-w-site px-5 sm:px-8 py-14 sm:py-20'}>
+      <slot />
+    </main>
+
+    <footer class="bg-white/[0.04] border-t border-white/[0.06] mt-16">
+      <div class="mx-auto max-w-site px-5 sm:px-8 pt-12 pb-8 flex flex-col items-center gap-8 text-center">
+        <a href="/" class="font-logo font-bold text-3xl tracking-wider logo-gradient">
+          FAAUZAN
+        </a>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] text-muted">
+          <a href="/" class="hover:text-orange-brand transition-colors">Home</a>
+          <a href="/about" class="hover:text-orange-brand transition-colors">About</a>
+          <a href="/projects" class="hover:text-orange-brand transition-colors">Projects</a>
+          <a href="/media" class="hover:text-orange-brand transition-colors">Media</a>
+          <a href="/build-in-public" class="hover:text-orange-brand transition-colors">Build in Public</a>
+          <a href="/notes" class="hover:text-orange-brand transition-colors">Notes</a>
+          <a href="/contact" class="hover:text-orange-brand transition-colors">Contact</a>
+        </nav>
+
+        <SocialIcons size="sm" filter="home" grayscaleUntilHover={true} />
+
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-muted hover:text-light transition-colors text-sm sm:text-base font-bold"
+        >
+          WhatsApp: {WHATSAPP_NUMBER}
+        </a>
+
+        <a
+          href="mailto:faauzanahmadshah@gmail.com"
+          class="inline-flex items-center gap-2.5 text-muted hover:text-light transition-colors text-sm sm:text-base font-bold"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          faauzanahmadshah@gmail.com
+        </a>
+
+        <div class="w-full max-w-xl border-t border-subtle/60 pt-5 text-xs sm:text-sm text-subtle font-medium">
+          © 2026 Faauzan Ahmad Shah — Personal Founder Portfolio. Built in Nepal.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        menu?.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

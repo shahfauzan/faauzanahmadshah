@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects, filterCategories } from '../../data/projects';
+---
+
+<BaseLayout
+  title="Projects"
+  description="Genuine software projects, Farm Family agritech platform, AI experiments, and workflows by Faauzan Ahmad Shah."
+>
+  <header class="text-center max-w-2xl mx-auto mb-12">
+    <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-3">
+      Portfolio
+    </p>
+    <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
+      Projects &amp; Experiments
+    </h1>
+    <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
+      Each project lives with its own scope and identity — including Farm Family as a separate agritech product.
+    </p>
+  </header>
+
+  <div class="flex flex-wrap items-center justify-center gap-3 mb-12" role="tablist" aria-label="Filter projects">
+    {filterCategories.map((cat, idx) => (
+      <button
+        type="button"
+        role="tab"
+        data-filter={cat.key}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        class={`project-tab px-6 py-2.5 rounded-[8px] text-sm font-bold transition-all ${
+          idx === 0
+            ? 'btn-orange'
+            : 'bg-white/[0.04] text-muted hover:text-light hover:bg-white/[0.08]'
+        }`}
+      >
+        {cat.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+    {projects.map((project) => (
+      <a
+        href={`/projects/${project.slug}`}
+        data-category={project.filterKey}
+        class="project-card glass-card rounded-[20px] p-7 flex flex-col justify-between gap-6 transition-all group"
+      >
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand">
+              {project.status}
+            </span>
+            <span class="text-xs text-subtle font-bold uppercase">{project.category}</span>
+          </div>
+          <h2 class="text-light font-bold text-2xl group-hover:text-orange-brand transition-colors">
+            {project.name}
+          </h2>
+          <p class="mt-3 text-muted text-[15px] leading-relaxed">
+            {project.shortDescription}
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <span class="text-xs px-2.5 py-1 rounded-[6px] bg-white/[0.05] text-soft border border-white/[0.06]">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+        <span class="text-orange-brand font-bold text-sm">View Project Details →</span>
+      </a>
+    ))}
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.project-tab');
+    const cards = document.querySelectorAll<HTMLAnchorElement>('.project-card');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('btn-orange', active);
+          t.classList.toggle('bg-white/[0.04]', !active);
+          t.classList.toggle('text-muted', !active);
+        });
+        cards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

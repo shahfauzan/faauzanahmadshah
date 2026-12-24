@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #121212;
+    color: #FEFEFE;
+    font-family: 'Lato', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #121212;
+    color: #FEFEFE;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #FD6F00;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #FD6F00;
+    color: #121212;
+  }
+}
+
+.btn-orange {
+  background-image: linear-gradient(104deg, #FD6F00 3%, #E46400 95%);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.btn-orange:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 2px solid #959595;
+  color: #DFDFDF;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.btn-outline:hover {
+  border-color: #FD6F00;
+  color: #FFFFFF;
+  background-color: rgba(253, 111, 0, 0.08);
+}
+
+.logo-gradient {
+  background-image: linear-gradient(90deg, #FA6E00 0%, #E60026 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text-gradient {
+  background-image: linear-gradient(93deg, #984300 0%, #FD6F00 42%, #CA5900 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(253, 111, 0, 0.35);
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 30% 40%, rgba(253, 111, 0, 0.14) 0%, rgba(253, 111, 0, 0.03) 40%, transparent 70%);
+}
+
+/* Home social icons: gray by default, real brand color on hover */
+.social-gray-hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #959595;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 180ms ease;
+}
+
+.social-gray-hover:hover {
+  color: #FFFFFF;
+  border-color: transparent;
+  transform: translateY(-2px) scale(1.06);
+}
+
+.social-instagram:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-github:hover {
+  background-color: #24292F;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.social-email:hover {
+  background-color: #EA4335;
+}
+
+.social-x:hover {
+  background-color: #000000;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Interactive cursor spotlight reveal for portrait (borderless, small circle, visible cursor, zoomed body crop) */
+.portrait-spotlight {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  --mx: 50%;
+  --my: 30%;
+  --spot-size: 0px;
+}
+
+.portrait-spotlight:hover {
+  --spot-size: 72px;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transform: scale(1.22);
+  transform-origin: 50% 82%;
+}
+
+.portrait-base {
+  filter: grayscale(100%) contrast(1.06) brightness(0.76) blur(1.4px);
+  transition: filter 250ms ease;
+}
+
+.portrait-clear {
+  -webkit-mask-image: radial-gradient(circle var(--spot-size) at var(--mx) var(--my), #000 0%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(circle var(--spot-size) at var(--mx) var(--my), #000 0%, #000 72%, transparent 100%);
+  transition: opacity 180ms ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portrait-spotlight:hover .portrait-clear {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .portrait-base {
+    filter: none;
+  }
+  .portrait-clear {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-base {
+    filter: none;
+  }
+  .portrait-clear {
+    display: none;
+  }
+}

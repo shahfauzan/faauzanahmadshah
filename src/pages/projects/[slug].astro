@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects, type ProjectItem } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={project.name} description={project.shortDescription}>
+  <div class="max-w-reading mx-auto">
+    <a href="/projects" class="text-sm font-bold text-muted hover:text-orange-brand transition-colors">
+      ← Back to Projects
+    </a>
+
+    <header class="mt-6 pb-8 border-b border-white/[0.08]">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand">
+          {project.status}
+        </span>
+        <span class="text-xs font-bold uppercase tracking-wider text-subtle">
+          {project.category} • {project.accentLabel}
+        </span>
+      </div>
+      <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
+        {project.name}
+      </h1>
+      <p class="mt-4 text-muted text-lg leading-relaxed">
+        {project.introduction}
+      </p>
+    </header>
+
+    <div class="py-10 space-y-10 text-soft/90 leading-[1.8]">
+      <section>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Problem Being Addressed</h2>
+        <p>{project.problem}</p>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Product Concept</h2>
+        <p>{project.concept}</p>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">What I Am Building</h2>
+        <p>{project.building}</p>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">My Involvement</h2>
+        <p>{project.involvement}</p>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Technology Stack</h2>
+        <div class="flex flex-wrap gap-2.5">
+          {project.stack.map((tech) => (
+            <span class="px-3.5 py-1.5 rounded-[8px] bg-white/[0.05] border border-white/[0.08] text-light text-sm font-bold">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Development Progress</h2>
+        <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
+          {project.progress.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Challenges &amp; Lessons</h2>
+        <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
+          {project.challenges.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Future Direction</h2>
+        <p>{project.futureDirection}</p>
+      </section>
+
+      <div class="pt-6 border-t border-white/[0.08] flex flex-wrap gap-4">
+        <a href="/contact" class="btn-orange px-7 py-3 text-sm sm:text-base">
+          Discuss This Project →
+        </a>
+        {project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-7 py-3 text-sm sm:text-base">
+            View GitHub
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

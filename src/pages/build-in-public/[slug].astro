@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { journalEntries, type JournalEntry } from '../../data/journal';
+
+export function getStaticPaths() {
+  return journalEntries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: JournalEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<BaseLayout title={entry.title} description={entry.summary} ogType="article">
+  <article class="max-w-reading mx-auto">
+    <a href="/build-in-public" class="text-sm font-bold text-muted hover:text-orange-brand transition-colors">
+      ← Back to Build in Public
+    </a>
+
+    <header class="mt-6 pb-8 border-b border-white/[0.08]">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-4">
+        <span class="px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand uppercase">
+          {entry.project}
+        </span>
+        <span class="text-subtle">{entry.date}</span>
+      </div>
+      <h1 class="text-light font-black text-3xl sm:text-4xl leading-tight">
+        {entry.title}
+      </h1>
+      <p class="mt-4 text-muted text-lg leading-relaxed">
+        {entry.summary}
+      </p>
+    </header>
+
+    <div class="py-10 space-y-8 text-soft/90 leading-[1.8]">
+      <section>
+        <h2 class="text-orange-brand font-bold text-xl mb-3">What I Worked On</h2>
+        <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
+          {entry.workedOn.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-xl mb-3">What I Learned</h2>
+        <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
+          {entry.learned.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-xl mb-3">Challenges</h2>
+        <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
+          {entry.challenges.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="glass-card rounded-[16px] p-5">
+        <h2 class="text-light font-bold text-sm uppercase tracking-wider mb-1">Current Progress</h2>
+        <p class="text-muted text-base">{entry.progress}</p>
+      </section>
+
+      <section>
+        <h2 class="text-orange-brand font-bold text-xl mb-3">Next Steps</h2>
+        <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
+          {entry.nextSteps.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      {entry.projectSlug && (
+        <div class="pt-6 border-t border-white/[0.08]">
+          <a href={`/projects/${entry.projectSlug}`} class="btn-outline inline-flex px-6 py-2.5 text-sm">
+            View Related Project: {entry.project} →
+          </a>
+        </div>
+      )}
+    </div>
+  </article>
+</BaseLayout>

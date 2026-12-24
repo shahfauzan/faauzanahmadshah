@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mediaBrand, featuredVideos } from '../data/media';
+---
+
+<BaseLayout
+  title="Media — Figuring Out"
+  description="Faauzan Shah | Figuring Out — separate creator and media brand covering technology, entrepreneurship, business, psychology, and learning."
+>
+  <header class="text-center max-w-2xl mx-auto mb-14">
+    <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-3">
+      Separate Creator Brand
+    </p>
+    <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
+      {mediaBrand.name}
+    </h1>
+    <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
+      {mediaBrand.description}
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-2">
+      {mediaBrand.topics.map((topic) => (
+        <span class="px-3 py-1 rounded-[6px] bg-white/[0.04] border border-white/[0.08] text-soft text-xs font-bold">
+          {topic}
+        </span>
+      ))}
+    </div>
+  </header>
+
+  <section class="mb-16">
+    <h2 class="text-light font-bold text-2xl sm:text-3xl mb-6">Featured Videos &amp; Dispatches</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {featuredVideos.map((vid) => (
+        <div class="glass-card rounded-[20px] p-6 flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-orange-brand text-xs font-bold uppercase tracking-wider mb-2">
+              {vid.topic}
+            </p>
+            <h3 class="text-light font-bold text-xl leading-snug">{vid.title}</h3>
+            <p class="mt-3 text-muted text-sm leading-relaxed">{vid.description}</p>
+          </div>
+          <a
+            href={vid.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline text-center py-2.5 px-4 text-sm"
+          >
+            Watch on YouTube →
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-white/[0.08] pt-12">
+    <h2 class="text-light font-bold text-2xl mb-6">Official Social Profiles</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      {mediaBrand.socials.map((social) => (
+        <a
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-card rounded-[16px] p-5 flex items-center justify-between transition-colors"
+        >
+          <div>
+            <p class="text-light font-bold text-base">{social.name}</p>
+            <p class="text-muted text-sm">{social.handle}</p>
+          </div>
+          <span class="text-orange-brand font-bold">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

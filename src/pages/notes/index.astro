@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { notes } from '../../data/notes';
+---
+
+<BaseLayout
+  title="Notes & Insights"
+  description="Original notes and articles on technology, entrepreneurship, business, product development, and learning by Faauzan Ahmad Shah."
+>
+  <header class="max-w-reading mx-auto text-center mb-14">
+    <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-3">
+      Writing
+    </p>
+    <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
+      Notes &amp; Insights
+    </h1>
+    <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
+      Observations on technology, entrepreneurship, business, product development, and figuring things out.
+    </p>
+  </header>
+
+  <div class="max-w-reading mx-auto divide-y divide-white/[0.08]">
+    {notes.map((article) => (
+      <article class="py-8">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-2">
+          <span class="text-orange-brand uppercase">{article.category}</span>
+          <span class="text-subtle">• {article.date} • {article.readTime}</span>
+        </div>
+        <h2 class="text-light font-bold text-2xl leading-snug">
+          <a href={`/notes/${article.slug}`} class="hover:text-orange-brand transition-colors">
+            {article.title}
+          </a>
+        </h2>
+        <p class="mt-2.5 text-muted text-[15px] leading-relaxed">
+          {article.description}
+        </p>
+        <a href={`/notes/${article.slug}`} class="inline-block mt-3 text-orange-brand font-bold text-sm hover:underline">
+          Read Article →
+        </a>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
