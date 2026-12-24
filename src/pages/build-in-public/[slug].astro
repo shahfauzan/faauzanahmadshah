@@ -19,13 +19,16 @@ const { entry } = Astro.props;
 <BaseLayout title={entry.title} description={entry.summary} ogType="article">
   <article class="max-w-reading mx-auto">
     <a href="/build-in-public" class="text-sm font-bold text-muted hover:text-orange-brand transition-colors">
-      ← Back to Build in Public
+      ← Back to Building in Public
     </a>
 
     <header class="mt-6 pb-8 border-b border-white/[0.08]">
       <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-4">
         <span class="px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand uppercase">
           {entry.project}
+        </span>
+        <span class="px-2.5 py-1 rounded-[6px] bg-white/[0.05] text-muted border border-white/[0.06]">
+          {entry.category}
         </span>
         <span class="text-subtle">{entry.date}</span>
       </div>
@@ -38,6 +41,12 @@ const { entry } = Astro.props;
     </header>
 
     <div class="py-10 space-y-8 text-soft/90 leading-[1.8]">
+      {entry.image && (
+        <figure class="rounded-[16px] overflow-hidden border border-white/[0.08]">
+          <img src={entry.image} alt={entry.title} class="w-full h-auto object-cover" loading="lazy" />
+        </figure>
+      )}
+
       <section>
         <h2 class="text-orange-brand font-bold text-xl mb-3">What I Worked On</h2>
         <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">

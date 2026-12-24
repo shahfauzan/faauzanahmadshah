@@ -1,109 +1,350 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projects, type ProjectItem } from '../../data/projects';
+import SocialIcons from '../../components/SocialIcons.astro';
+import YouTubeContentFeed from '../../components/YouTubeContentFeed.astro';
+import AudienceAnalyticsPanel from '../../components/AudienceAnalyticsPanel.astro';
+import {
+  projectsConfig,
+  type ProjectConfigItem,
+  type ProjectStatus,
+  type FeatureStatus,
+} from '../../config/projects';
+import { farmFamilySocialsConfig } from '../../config/farm-family-socials';
+import { brandStatistics } from '../../config/brand-statistics';
+import { getInitialYouTubeFeedState } from '../../lib/integrations/youtube-feed';
+
+const farmFamilyStats = brandStatistics.find((g) => g.brandKey === 'farm-family');
+const farmFamilyYouTubeUrl =
+  farmFamilySocialsConfig.profiles.find((p) => p.id === 'youtube')?.url ?? '';
+const farmFamilyYouTubeFeed = getInitialYouTubeFeedState({
+  brand: 'farm-family',
+  channelName: farmFamilySocialsConfig.brandName,
+  channelUrl: farmFamilyYouTubeUrl,
+  channelId: farmFamilySocialsConfig.youtubeChannelId ?? null,
+});
 
 export function getStaticPaths() {
-  return projects.map((project) => ({
+  return projectsConfig.map((project) => ({
     params: { slug: project.slug },
     props: { project },
   }));
 }
 
 interface Props {
-  project: ProjectItem;
+  project: ProjectConfigItem;
 }
 
 const { project } = Astro.props;
+
+const statusBadgeStyles: Record<ProjectStatus, string> = {
+  Live: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  'In Development': 'bg-orange-brand/15 text-orange-brand border-orange-brand/30',
+  Testing: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  Experimental: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  Planned: 'bg-white/[0.06] text-muted border-white/10',
+  Archived: 'bg-white/[0.04] text-subtle border-white/10',
+};
+
+const featureBadgeStyles: Record<FeatureStatus, string> = {
+  Implemented: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  Testing: 'bg-orange-brand/15 text-orange-brand border-orange-brand/30',
+  Planned: 'bg-white/[0.06] text-muted border-white/10',
+};
+
+const relatedItems = project.relatedProjects
+  .map((slug) => projectsConfig.find((p) => p.slug === slug))
+  .filter((p): p is ProjectConfigItem => Boolean(p));
+
+const hasExternalLinks = Boolean(
+  project.websiteUrl || project.androidUrl || project.repositoryUrl || project.documentationUrl
+);
 ---
 
 <BaseLayout title={project.name} description={project.shortDescription}>
   <div class="max-w-reading mx-auto">
-    <a href="/projects" class="text-sm font-bold text-muted hover:text-orange-brand transition-colors">
+    <a href="/projects" class="inline-flex items-center gap-1.5 text-sm font-bold text-muted hover:text-orange-brand transition-colors">
       ← Back to Projects
     </a>
 
+    <!-- A. Project Header -->
     <header class="mt-6 pb-8 border-b border-white/[0.08]">
       <div class="flex flex-wrap items-center gap-3 mb-4">
-        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand">
+        <span class={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] border ${statusBadgeStyles[project.status]}`}>
           {project.status}
         </span>
         <span class="text-xs font-bold uppercase tracking-wider text-subtle">
-          {project.category} • {project.accentLabel}
+          {project.category}
         </span>
       </div>
+
       <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
         {project.name}
       </h1>
+      {project.alternateName && (
+        <p class="mt-2 text-subtle text-sm font-bold">
+          Also recognized as: {project.alternateName}
+        </p>
+      )}
+      {project.tagline && (
+        <p class="mt-3 text-orange-brand font-bold text-lg">
+          {project.tagline}
+        </p>
+      )}
       <p class="mt-4 text-muted text-lg leading-relaxed">
-        {project.introduction}
+        {project.fullDescription}
       </p>
+
+      <!-- Platform Tags -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        {project.platforms.map((platform) => (
+          <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-white/[0.05] text-soft border border-white/[0.08]">
+            {platform}
+          </span>
+        ))}
+      </div>
+
+      <!-- Primary Action / Verified External Links (hidden when unavailable) -->
+      <div class="mt-6 flex flex-wrap gap-3">
+        {project.websiteUrl && (
+          <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-6 py-2.5 text-sm">
+            Visit Website →
+          </a>
+        )}
+        {project.androidUrl && (
+          <a href={project.androidUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-6 py-2.5 text-sm">
+            Android App →
+          </a>
+        )}
+        {project.repositoryUrl && (
+          <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-6 py-2.5 text-sm">
+            View Repository →
+          </a>
+        )}
+        {project.documentationUrl && (
+          <a href={project.documentationUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-6 py-2.5 text-sm">
+            Documentation →
+          </a>
+        )}
+        {!hasExternalLinks && (
+          <a href="/contact" class="btn-orange px-6 py-2.5 text-sm">
+            Discuss This Project →
+          </a>
+        )}
+      </div>
+
+      <!-- Development Status & Snapshot Strip -->
+      <dl class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-[16px] bg-white/[0.03] border border-white/[0.06] p-5">
+        <div>
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-subtle">Development Status</dt>
+          <dd class="mt-1 text-sm font-bold text-light">{project.status}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-subtle">Brand / Identity</dt>
+          <dd class="mt-1 text-sm font-bold text-light">{project.brand}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] font-bold uppercase tracking-wider text-subtle">Primary Role</dt>
+          <dd class="mt-1 text-sm text-soft leading-snug">{project.involvement}</dd>
+        </div>
+      </dl>
     </header>
 
     <div class="py-10 space-y-10 text-soft/90 leading-[1.8]">
+      <!-- B. Overview -->
       <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">Problem Being Addressed</h2>
-        <p>{project.problem}</p>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Overview</h2>
+        <p>{project.overview}</p>
       </section>
 
-      <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">Product Concept</h2>
-        <p>{project.concept}</p>
+      <!-- C. Problem & Solution -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass-card rounded-[16px] p-6">
+          <h2 class="text-orange-brand font-bold text-xl mb-2.5">Problem</h2>
+          <p class="text-muted text-[15px] leading-relaxed">{project.problem}</p>
+        </div>
+        <div class="glass-card rounded-[16px] p-6">
+          <h2 class="text-orange-brand font-bold text-xl mb-2.5">Solution</h2>
+          <p class="text-muted text-[15px] leading-relaxed">{project.solution}</p>
+        </div>
       </section>
 
+      <!-- Project-specific sections (Vision, Architecture, Offline/PDF, Workflow, etc.) -->
+      {project.extraSections && project.extraSections.map((sec) => (
+        <section>
+          <h2 class="text-orange-brand font-bold text-2xl mb-3">{sec.title}</h2>
+          <p>{sec.body}</p>
+        </section>
+      ))}
+
+      <!-- D. Features & Truthful Status -->
       <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">What I Am Building</h2>
-        <p>{project.building}</p>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Features &amp; Availability</h2>
+        <p class="text-sm text-muted mb-4">
+          Each capability is marked honestly as Implemented, Testing, or Planned.
+        </p>
+        <div class="space-y-3">
+          {project.features.map((feat) => (
+            <div class="glass-card rounded-[12px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-light text-sm sm:text-base">{feat.label}</span>
+              <span class={`text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-[6px] border ${featureBadgeStyles[feat.status]}`}>
+                {feat.status}
+              </span>
+            </div>
+          ))}
+        </div>
       </section>
 
+      <!-- E. Product Screenshots -->
       <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">My Involvement</h2>
-        <p>{project.involvement}</p>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Product Screenshots</h2>
+        {project.screenshots.length > 0 ? (
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {project.screenshots.map((shot) => (
+              <figure class="rounded-[16px] overflow-hidden border border-white/[0.08] bg-white/[0.03]">
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  class="w-full h-auto object-cover"
+                  loading="lazy"
+                  data-screenshot-img
+                />
+                <div class="hidden px-4 py-8 text-center text-xs text-subtle" data-screenshot-fallback>
+                  Screenshot unavailable ({shot.alt}).
+                </div>
+                {shot.caption && (
+                  <figcaption class="px-4 py-2.5 text-xs text-muted">{shot.caption}</figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div class="glass-card rounded-[16px] p-6">
+            <p class="text-muted text-sm">{project.screenshotsNote}</p>
+          </div>
+        )}
       </section>
 
+      <!-- F. Technology Stack -->
       <section>
         <h2 class="text-orange-brand font-bold text-2xl mb-3">Technology Stack</h2>
         <div class="flex flex-wrap gap-2.5">
-          {project.stack.map((tech) => (
+          {project.technologies.map((tech) => (
             <span class="px-3.5 py-1.5 rounded-[8px] bg-white/[0.05] border border-white/[0.08] text-light text-sm font-bold">
               {tech}
             </span>
           ))}
         </div>
+        {project.technologiesNote && (
+          <p class="mt-3 text-xs text-subtle leading-relaxed">
+            {project.technologiesNote}
+          </p>
+        )}
       </section>
 
+      <!-- G. Development Journey & Challenges -->
       <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">Development Progress</h2>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Development Journey</h2>
+        <p class="text-sm text-muted mb-3">
+          <strong class="text-soft">Role:</strong> {project.involvement}
+        </p>
         <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
-          {project.progress.map((item) => (
+          {project.developmentJourney.map((item) => (
             <li>{item}</li>
           ))}
         </ul>
       </section>
 
       <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">Challenges &amp; Lessons</h2>
-        <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Challenges &amp; Future Direction</h2>
+        <ul class="space-y-2 list-disc list-inside marker:text-orange-brand mb-4">
           {project.challenges.map((item) => (
             <li>{item}</li>
           ))}
         </ul>
+        <p class="text-muted">{project.futureDirection}</p>
       </section>
 
-      <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">Future Direction</h2>
-        <p>{project.futureDirection}</p>
-      </section>
+      <!-- H. Official Product Social Profiles, Content & Analytics (Farm Family only — kept separate from personal/creator) -->
+      {project.showFarmFamilySocials && (
+        <div class="pt-8 border-t border-white/[0.08] space-y-8">
+          <section class="space-y-4">
+            <p class="text-orange-brand text-xs font-bold uppercase tracking-widest">
+              {farmFamilySocialsConfig.groupLabel}
+            </p>
+            <h2 class="text-light font-bold text-2xl">Official Farm Family Social Profiles</h2>
+            <p class="text-muted text-sm leading-relaxed">
+              Farm Family is an independent product brand. Its social profiles, content, and analytics remain strictly separate from Faauzan Ahmad Shah&apos;s personal and creator accounts.
+            </p>
+            <SocialIcons profiles={farmFamilySocialsConfig.profiles} showLabels={true} size="md" />
+          </section>
+
+          <YouTubeContentFeed
+            channelName={farmFamilySocialsConfig.brandName}
+            channelHandle="@farmfamilyapp"
+            feed={farmFamilyYouTubeFeed}
+            heading="Farm Family YouTube Channel"
+            description="Product updates and content exclusively from @farmfamilyapp — kept separate from the Fauzan Shah | Figuring Out creator channel."
+          />
+
+          {farmFamilyStats && (
+            <AudienceAnalyticsPanel
+              group={farmFamilyStats}
+              heading="Farm Family Audience & Reach Status"
+            />
+          )}
+        </div>
+      )}
+
+      <!-- I. Related Projects -->
+      {relatedItems.length > 0 && (
+        <section class="pt-8 border-t border-white/[0.08]">
+          <h2 class="text-light font-bold text-2xl mb-5">Related Projects</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            {relatedItems.map((rel) => (
+              <a
+                href={`/projects/${rel.slug}`}
+                class="glass-card h-full rounded-[16px] p-5 flex flex-col justify-between gap-3 transition-colors group"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[5px] border ${statusBadgeStyles[rel.status]}`}>
+                      {rel.status}
+                    </span>
+                    <span class="text-[11px] text-subtle font-semibold">{rel.accentLabel}</span>
+                  </div>
+                  <h3 class="text-light font-bold text-lg group-hover:text-orange-brand transition-colors">
+                    {rel.name}
+                  </h3>
+                  <p class="mt-1.5 text-muted text-xs leading-relaxed line-clamp-2">
+                    {rel.shortDescription}
+                  </p>
+                </div>
+                <span class="text-orange-brand text-xs font-bold">Explore →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div class="pt-6 border-t border-white/[0.08] flex flex-wrap gap-4">
         <a href="/contact" class="btn-orange px-7 py-3 text-sm sm:text-base">
           Discuss This Project →
         </a>
-        {project.githubUrl && (
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-7 py-3 text-sm sm:text-base">
-            View GitHub
-          </a>
-        )}
+        <a href="/projects" class="btn-outline px-7 py-3 text-sm sm:text-base">
+          ← All Projects
+        </a>
       </div>
     </div>
   </div>
+
+  <script>
+    // Missing-image fallback for product screenshots
+    document.querySelectorAll<HTMLImageElement>('img[data-screenshot-img]').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.classList.add('hidden');
+        const fallback = img.parentElement?.querySelector<HTMLElement>('[data-screenshot-fallback]');
+        fallback?.classList.remove('hidden');
+      });
+    });
+  </script>
 </BaseLayout>

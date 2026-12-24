@@ -1,7 +1,8 @@
 ---
-import { socialAccounts } from '../data/socials';
+import { personalSocials, type SocialProfile } from '../config/personal-socials';
 
 interface Props {
+  profiles?: SocialProfile[];
   showLabels?: boolean;
   size?: 'sm' | 'md';
   filter?: 'home' | 'all';
@@ -9,92 +10,120 @@ interface Props {
 }
 
 const {
+  profiles = personalSocials,
   showLabels = false,
   size = 'sm',
   filter = 'all',
   grayscaleUntilHover = false,
 } = Astro.props;
 
-const items = filter === 'home' ? socialAccounts.filter((s) => s.homeFeatured) : socialAccounts;
+const items = filter === 'home' ? profiles.filter((s) => s.homeFeatured) : profiles;
 const iconBox = size === 'md' ? 'w-11 h-11' : 'w-10 h-10';
 const iconDim = size === 'md' ? '20' : '18';
 ---
 
 <div class={showLabels ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4' : 'flex flex-wrap items-center gap-3'}>
   {items.map((social) => {
-    const isExternal = social.url.startsWith('http');
-    const brandVars = `--brand-bg: ${social.bgStyle}; --brand-color: ${social.iconColor};`;
+    const hasUrl = Boolean(social.url && social.url.trim().length > 0);
+    const isExternal = hasUrl && social.url.startsWith('http');
+    const cardClass = showLabels
+      ? 'glass-card rounded-[16px] p-4 flex items-center gap-4 transition-transform hover:-translate-y-0.5'
+      : grayscaleUntilHover
+        ? `social-gray-hover social-${social.id} ${iconBox} rounded-full flex items-center justify-center shrink-0`
+        : `${iconBox} rounded-full flex items-center justify-center transition-transform hover:scale-110 shrink-0`;
+
+    const iconMarkup = (
+      <span
+        class={showLabels ? `${iconBox} rounded-full flex items-center justify-center shrink-0` : 'flex items-center justify-center'}
+        style={showLabels ? `${social.bgStyle} color: ${social.iconColor};` : undefined}
+        aria-hidden="true"
+      >
+        {social.id === 'instagram' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        )}
+        {social.id === 'github' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+          </svg>
+        )}
+        {social.id === 'youtube' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+        )}
+        {social.id === 'email' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        )}
+        {social.id === 'tiktok' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V9.02a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.3 6.34 6.34 0 0 0 9.49 21.6a6.34 6.34 0 0 0 6.34-6.34V8.81a8.26 8.26 0 0 0 4.76 1.5V6.86a4.83 4.83 0 0 1-1-.17z" />
+          </svg>
+        )}
+        {social.id === 'facebook' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+          </svg>
+        )}
+        {social.id === 'x' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        )}
+        {social.id === 'telegram' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
+        )}
+        {social.id === 'whatsapp' && (
+          <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2c-5.516 0-9.998 4.482-9.998 9.998 0 1.763.461 3.486 1.337 5.002L2 22l5.125-1.344a9.956 9.956 0 0 0 4.906 1.292h.004c5.515 0 9.997-4.482 9.997-9.998 0-2.671-1.04-5.182-2.929-7.071A9.936 9.936 0 0 0 12.031 2zm5.812 14.122c-.244.687-1.428 1.314-1.969 1.396-.496.075-1.121.106-1.809-.113-.417-.132-.952-.308-1.637-.604-2.881-1.245-4.763-4.147-4.907-4.339-.144-.192-1.17-1.557-1.17-2.97s.74-2.108 1.003-2.396c.263-.288.574-.36.766-.36.191 0 .383.002.55.01.177.008.414-.067.648.494.244.585.829 2.02.901 2.164.072.144.12.312.024.504-.096.192-.144.312-.287.48-.144.168-.303.375-.431.504-.144.144-.294.3-.126.588.168.288.745 1.229 1.6 1.991 1.099.98 2.025 1.284 2.312 1.428.288.144.455.12.623-.072.168-.192.718-.839.91-1.127.191-.288.383-.24.646-.144.263.096 1.675.79 1.963.934.287.144.479.216.551.336.072.12.072.695-.172 1.382z" />
+          </svg>
+        )}
+      </span>
+    );
+
+    if (!hasUrl) {
+      return (
+        <div
+          class={showLabels ? 'glass-card rounded-[16px] p-4 flex items-center gap-4 opacity-75' : `${cardClass} opacity-60 cursor-not-allowed`}
+          aria-label={`${social.name} — ${social.handle}`}
+          title={`${social.name} (${social.handle})`}
+        >
+          {iconMarkup}
+          {showLabels && (
+            <div class="min-w-0">
+              <p class="text-light font-bold text-sm leading-tight">{social.name}</p>
+              <p class="text-subtle text-xs truncate mt-0.5">{social.handle}</p>
+            </div>
+          )}
+        </div>
+      );
+    }
+
     return (
       <a
         href={social.url}
         target={isExternal ? '_blank' : undefined}
         rel={isExternal ? 'noopener noreferrer' : undefined}
-        aria-label={`${social.name} (${social.handle})`}
-        title={social.name}
-        class={
-          showLabels
-            ? 'glass-card rounded-[16px] p-4 flex items-center gap-4 transition-transform hover:-translate-y-0.5'
-            : grayscaleUntilHover
-              ? `social-gray-hover social-${social.id} ${iconBox} rounded-full flex items-center justify-center shrink-0`
-              : `${iconBox} rounded-full flex items-center justify-center transition-transform hover:scale-110 shrink-0`
-        }
+        aria-label={social.ariaLabel ?? `${social.name} (${social.handle})${isExternal ? ' — opens in a new tab' : ''}`}
+        title={`${social.name} — ${social.handle}`}
+        class={cardClass}
         style={
           showLabels || grayscaleUntilHover
             ? undefined
             : `${social.bgStyle} color: ${social.iconColor};`
         }
-        data-social={brandVars}
       >
-        <span
-          class={showLabels ? `${iconBox} rounded-full flex items-center justify-center shrink-0` : 'flex items-center justify-center'}
-          style={showLabels ? `${social.bgStyle} color: ${social.iconColor};` : undefined}
-        >
-          {social.id === 'instagram' && (
-            <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-            </svg>
-          )}
-          {social.id === 'github' && (
-            <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
-            </svg>
-          )}
-          {social.id === 'email' && (
-            <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-          )}
-          {social.id === 'tiktok' && (
-            <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V9.02a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.3 6.34 6.34 0 0 0 9.49 21.6a6.34 6.34 0 0 0 6.34-6.34V8.81a8.26 8.26 0 0 0 4.76 1.5V6.86a4.83 4.83 0 0 1-1-.17z" />
-            </svg>
-          )}
-          {social.id === 'facebook' && (
-            <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
-              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-            </svg>
-          )}
-          {social.id === 'x' && (
-            <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-          )}
-          {social.id === 'telegram' && (
-            <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-            </svg>
-          )}
-          {social.id === 'whatsapp' && (
-            <svg width={iconDim} height={iconDim} viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12.031 2c-5.516 0-9.998 4.482-9.998 9.998 0 1.763.461 3.486 1.337 5.002L2 22l5.125-1.344a9.956 9.956 0 0 0 4.906 1.292h.004c5.515 0 9.997-4.482 9.997-9.998 0-2.671-1.04-5.182-2.929-7.071A9.936 9.936 0 0 0 12.031 2zm5.812 14.122c-.244.687-1.428 1.314-1.969 1.396-.496.075-1.121.106-1.809-.113-.417-.132-.952-.308-1.637-.604-2.881-1.245-4.763-4.147-4.907-4.339-.144-.192-1.17-1.557-1.17-2.97s.74-2.108 1.003-2.396c.263-.288.574-.36.766-.36.191 0 .383.002.55.01.177.008.414-.067.648.494.244.585.829 2.02.901 2.164.072.144.12.312.024.504-.096.192-.144.312-.287.48-.144.168-.303.375-.431.504-.144.144-.294.3-.126.588.168.288.745 1.229 1.6 1.991 1.099.98 2.025 1.284 2.312 1.428.288.144.455.12.623-.072.168-.192.718-.839.91-1.127.191-.288.383-.24.646-.144.263.096 1.675.79 1.963.934.287.144.479.216.551.336.072.12.072.695-.172 1.382z" />
-            </svg>
-          )}
-        </span>
+        {iconMarkup}
         {showLabels && (
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <p class="text-light font-bold text-sm leading-tight">{social.name}</p>
             <p class="text-muted text-xs truncate mt-0.5">{social.handle}</p>
           </div>

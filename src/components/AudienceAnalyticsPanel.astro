@@ -1,0 +1,70 @@
+---
+import type { BrandStatisticsGroup } from '../config/brand-statistics';
+import type { IntegrationStatus } from '../config/social-types';
+
+interface Props {
+  group: BrandStatisticsGroup;
+  heading?: string;
+}
+
+const { group, heading = 'Audience & Reach Analytics' } = Astro.props;
+
+const statusStyles: Record<IntegrationStatus, string> = {
+  Connected: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  'Public data available': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  'Authentication required': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  'Not yet integrated': 'bg-white/[0.06] text-muted border-white/10',
+};
+---
+
+<section class="glass-card rounded-[24px] p-6 sm:p-8" data-analytics-group={group.brandKey}>
+  <div class="mb-6">
+    <p class="text-orange-brand text-xs font-bold uppercase tracking-widest mb-1.5">
+      {group.brandName}
+    </p>
+    <h2 class="text-light font-bold text-2xl leading-tight">{heading}</h2>
+    <p class="mt-2 text-muted text-sm leading-relaxed max-w-2xl">
+      Public profile counts and OAuth-protected private analytics are tracked separately. No sample or estimated metrics are displayed.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {group.metrics.map((metric) => (
+      <article class="rounded-[14px] bg-white/[0.03] border border-white/[0.07] p-4 flex flex-col justify-between gap-3 min-w-0">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-light font-bold text-sm">{metric.platform}</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.05] text-subtle border border-white/[0.08]">
+              {metric.scope === 'public_profile' ? 'Public Profile' : 'Private Analytics'}
+            </span>
+          </div>
+
+          <p class="text-muted text-xs">{metric.label}</p>
+          <p class="text-light font-bold text-lg mt-1">
+            {metric.count ?? '—'}
+          </p>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-white/[0.06]">
+          <span
+            class={`inline-flex text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[5px] border ${statusStyles[metric.status]}`}
+          >
+            {metric.status}
+          </span>
+          <p class="text-subtle text-[11px] leading-snug">{metric.statusNote}</p>
+          {metric.profileUrl && (
+            <a
+              href={metric.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit ${group.brandName} on ${metric.platform} — opens in a new tab`}
+              class="inline-flex text-orange-brand text-xs font-bold hover:underline"
+            >
+              Visit {metric.platform} Profile →
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

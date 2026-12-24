@@ -1,0 +1,180 @@
+---
+import type { ContentFeedResult, YouTubeVideoItem } from '../lib/integrations/content-types';
+import type { IntegrationStatus } from '../config/social-types';
+
+interface Props {
+  channelName: string;
+  channelHandle: string;
+  feed: ContentFeedResult<YouTubeVideoItem>;
+  heading?: string;
+  description?: string;
+}
+
+const {
+  channelName,
+  channelHandle,
+  feed,
+  heading = 'Latest YouTube Content',
+  description = 'Recent videos and Shorts published on this channel.',
+} = Astro.props;
+
+const statusStyles: Record<IntegrationStatus, string> = {
+  Connected: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  'Public data available': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  'Authentication required': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  'Not yet integrated': 'bg-white/[0.06] text-muted border-white/10',
+};
+---
+
+<section class="glass-card rounded-[24px] p-6 sm:p-8" data-youtube-feed={feed.brand}>
+  <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-5 mb-6">
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-center gap-2.5 mb-2">
+        <span class="text-orange-brand text-xs font-bold uppercase tracking-widest">
+          YouTube • {channelHandle}
+        </span>
+        <span
+          class={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-[6px] border ${statusStyles[feed.integrationStatus]}`}
+        >
+          {feed.integrationStatus}
+        </span>
+      </div>
+      <h2 class="text-light font-bold text-2xl sm:text-3xl leading-tight">
+        {heading}
+      </h2>
+      <p class="mt-2 text-muted text-sm sm:text-base max-w-2xl leading-relaxed">
+        {description}
+      </p>
+    </div>
+
+    {feed.profileUrl && (
+      <a
+        href={feed.profileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit ${channelName} YouTube channel (${channelHandle}) — opens in a new tab`}
+        class="btn-orange inline-flex items-center justify-center px-5 py-2.5 text-sm shrink-0 whitespace-nowrap self-start"
+      >
+        Visit YouTube Channel →
+      </a>
+    )}
+  </div>
+
+  <!-- Loading State -->
+  {feed.state === 'loading' && (
+    <div
+      class="grid grid-cols-1 md:grid-cols-3 gap-5"
+      role="status"
+      aria-live="polite"
+      aria-label={`Loading latest YouTube content for ${channelName}`}
+    >
+      {[1, 2, 3].map(() => (
+        <div class="rounded-[16px] border border-white/[0.06] bg-white/[0.02] p-4 animate-pulse">
+          <div class="aspect-video rounded-[10px] bg-white/[0.06] mb-3.5" />
+          <div class="h-4 w-3/4 rounded bg-white/[0.06] mb-2" />
+          <div class="h-3 w-1/3 rounded bg-white/[0.05]" />
+        </div>
+      ))}
+    </div>
+  )}
+
+  <!-- Loaded State (only rendered when verified real video items exist) -->
+  {feed.state === 'loaded' && feed.items.length > 0 && (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {feed.items.map((video) => (
+        <a
+          href={video.watchUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Watch "${video.title}" on YouTube (${channelName}) — opens in a new tab`}
+          class="group rounded-[16px] overflow-hidden border border-white/[0.08] bg-white/[0.03] hover:border-orange-brand/50 transition-colors flex flex-col"
+        >
+          <div class="aspect-video bg-white/[0.04] overflow-hidden relative">
+            <img
+              src={video.thumbnailUrl}
+              alt={video.title}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+            {video.isShort && (
+              <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-obsidian/85 text-light border border-white/15">
+                Short
+              </span>
+            )}
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+            <div>
+              <h3 class="text-light font-bold text-sm sm:text-base leading-snug group-hover:text-orange-brand transition-colors line-clamp-2">
+                {video.title}
+              </h3>
+              <p class="text-subtle text-xs mt-1.5">
+                {channelName} •{' '}
+                <time datetime={video.publishedAt}>
+                  {new Date(video.publishedAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </time>
+              </p>
+            </div>
+            <span class="text-orange-brand text-xs font-bold">Watch on YouTube →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  )}
+
+  <!-- Error State -->
+  {feed.state === 'error' && (
+    <div
+      class="rounded-[16px] border border-red-500/25 bg-red-500/[0.06] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+      role="alert"
+    >
+      <div>
+        <p class="text-red-300 font-bold text-sm">Unable to load latest YouTube videos</p>
+        <p class="text-muted text-xs mt-1">
+          {feed.errorMessage ?? 'The YouTube feed endpoint did not respond. Please visit the channel directly.'}
+        </p>
+      </div>
+      {feed.profileUrl && (
+        <a
+          href={feed.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline px-4 py-2 text-xs shrink-0 whitespace-nowrap"
+        >
+          Open YouTube →
+        </a>
+      )}
+    </div>
+  )}
+
+  <!-- Empty or Deferred State (no fabricated videos or thumbnails) -->
+  {(feed.state === 'empty' || feed.state === 'deferred') && (
+    <div class="rounded-[16px] border border-white/[0.08] bg-white/[0.02] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="min-w-0">
+        <p class="text-light font-bold text-sm">
+          {feed.state === 'deferred'
+            ? 'Live YouTube feed deferred until backend API / channel ID is configured'
+            : 'No published videos retrieved yet'}
+        </p>
+        <p class="text-muted text-xs sm:text-sm mt-1.5 leading-relaxed max-w-2xl">
+          {feed.message}
+        </p>
+      </div>
+      {feed.profileUrl && (
+        <a
+          href={feed.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${channelName} on YouTube — opens in a new tab`}
+          class="btn-outline px-5 py-2.5 text-xs sm:text-sm shrink-0 whitespace-nowrap self-start sm:self-center"
+        >
+          Watch Directly →
+        </a>
+      )}
+    </div>
+  )}
+</section>

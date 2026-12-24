@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
 ---
 
 <BaseLayout
   title="About"
-  description="Background, interests, technology journey, learning philosophy, and long-term vision of Faauzan Ahmad Shah."
+  description="Background, interests, technology and entrepreneurship journey, brand architecture, and learning philosophy of Faauzan Ahmad Shah."
   includePersonSchema={true}
 >
   <div class="max-w-reading mx-auto">
@@ -13,10 +14,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Personal Identity
       </p>
       <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
-        About Faauzan Ahmad Shah
+        {siteConfig.fullName}
       </h1>
-      <p class="mt-4 text-muted text-lg leading-relaxed">
-        Founder | Developer | Entrepreneur | Digital Creator
+      <p class="mt-4 text-soft text-lg font-bold leading-relaxed">
+        {siteConfig.tagline}
+      </p>
+      <p class="mt-2 text-muted text-base sm:text-lg leading-relaxed">
+        I enjoy turning real-world problems into practical, maintainable digital products.
       </p>
     </header>
 
@@ -24,14 +28,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section>
         <h2 class="text-orange-brand font-bold text-2xl mb-3">Who I Am</h2>
         <p>
-          I am <strong>Faauzan Ahmad Shah</strong>, a builder, developer, and creator based in Nepal. I focus on understanding problems from first principles and turning them into practical, usable software.
+          I am <strong>{siteConfig.fullName}</strong> — a founder, software developer, entrepreneur, and digital creator based in Nepal. My primary product focus is{' '}
+          <a href="/projects/farm-family" class="text-light font-bold hover:text-orange-brand transition-colors underline decoration-white/20 underline-offset-4">
+            Farm Family
+          </a>
+          , alongside my creator and media brand{' '}
+          <a href="/media" class="text-light font-bold hover:text-orange-brand transition-colors underline decoration-white/20 underline-offset-4">
+            {siteConfig.creatorBrand}
+          </a>.
         </p>
       </section>
 
       <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">Technology &amp; Entrepreneurial Journey</h2>
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Technology &amp; Entrepreneurship Journey</h2>
         <p>
-          My work sits at the intersection of software engineering, product building, and entrepreneurship. Rather than chasing hype, I prefer building small, durable systems that create real clarity for the people who use them.
+          My work sits at the intersection of software engineering, product building, technology, and entrepreneurship. I prefer building useful and durable systems that solve real problems instead of chasing technology trends.
         </p>
       </section>
 
@@ -39,41 +50,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h2 class="text-orange-brand font-bold text-2xl mb-3">Brand Architecture</h2>
         <div class="space-y-4 mt-4">
           <div class="glass-card rounded-[16px] p-5">
-            <h3 class="text-light font-bold text-lg">Faauzan Ahmad Shah</h3>
+            <h3 class="text-light font-bold text-lg">1. {siteConfig.fullName}</h3>
             <p class="text-muted text-sm mt-1">
-              My personal identity — this hub connects my work, thinking, and journey without merging separate brands into one.
+              My personal identity — this portfolio connects my software work, thinking, and journey without merging separate brands into one.
             </p>
           </div>
-          <div class="glass-card rounded-[16px] p-5">
-            <h3 class="text-light font-bold text-lg">Faauzan Shah | Figuring Out</h3>
+          <a href="/media" class="block glass-card rounded-[16px] p-5 transition-colors group">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-light font-bold text-lg group-hover:text-orange-brand transition-colors">
+                2. {siteConfig.creatorBrand}
+              </h3>
+              <span class="text-orange-brand text-sm font-bold shrink-0">Visit Media →</span>
+            </div>
             <p class="text-muted text-sm mt-1">
-              My separate creator and media brand covering technology, entrepreneurship, business, psychology, self-improvement, learning, and digital creativity.
+              My creator and media brand focused on business, money, entrepreneurship, psychology, self-improvement, technology, personal development, building in public, and lessons from real projects.
             </p>
-          </div>
-          <div class="glass-card rounded-[16px] p-5">
-            <h3 class="text-light font-bold text-lg">Farm Family</h3>
+          </a>
+          <a href="/projects/farm-family" class="block glass-card rounded-[16px] p-5 transition-colors group">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-light font-bold text-lg group-hover:text-orange-brand transition-colors">
+                3. {siteConfig.productBrand}
+              </h3>
+              <span class="text-orange-brand text-sm font-bold shrink-0">View Project →</span>
+            </div>
             <p class="text-muted text-sm mt-1">
-              My separate agritech product — a farming management platform intended to help farming families manage agricultural activities and records.
+              My independent AgriTech product — a Nepal-focused farming management product designed to help farming families organize expenses, harvests, sales, and agricultural activities.
             </p>
-          </div>
+          </a>
         </div>
       </section>
 
       <section>
-        <h2 class="text-orange-brand font-bold text-2xl mb-3">Learning Philosophy &amp; Vision</h2>
-        <p>
-          I believe the fastest way to learn anything meaningful is to build with it, observe where things break, and document what actually works. Over the long term, my goal is to keep shipping useful products, share honest lessons, and collaborate with thoughtful builders.
+        <h2 class="text-orange-brand font-bold text-2xl mb-3">Learning, Philosophy &amp; Vision</h2>
+        <blockquote class="border-l-2 border-orange-brand pl-5 py-1 text-light font-medium italic mb-4">
+          "{siteConfig.philosophyQuote}"
+        </blockquote>
+        <p class="text-muted">
+          My long-term goal is to keep building useful products, share honest lessons, collaborate, and explore new opportunities.
         </p>
       </section>
 
-      <div class="pt-4 flex flex-wrap gap-4">
-        <a href="/projects" class="btn-orange px-7 py-3 text-sm sm:text-base">
-          Explore Projects →
-        </a>
-        <a href="/contact" class="btn-outline px-7 py-3 text-sm sm:text-base">
-          Get in Touch
-        </a>
-      </div>
+      <section class="pt-4 border-t border-white/[0.08]">
+        <h2 class="text-light font-bold text-xl mb-4">Explore My Work</h2>
+        <div class="flex flex-wrap gap-4">
+          <a href="/projects" class="btn-orange px-7 py-3 text-sm sm:text-base">
+            Projects →
+          </a>
+          <a href="/media" class="btn-outline px-7 py-3 text-sm sm:text-base">
+            Media
+          </a>
+          <a href="/contact" class="btn-outline px-7 py-3 text-sm sm:text-base">
+            Contact
+          </a>
+        </div>
+      </section>
     </div>
   </div>
 </BaseLayout>

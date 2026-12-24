@@ -1,73 +1,142 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { mediaBrand, featuredVideos } from '../data/media';
+import SocialIcons from '../components/SocialIcons.astro';
+import YouTubeContentFeed from '../components/YouTubeContentFeed.astro';
+import AudienceAnalyticsPanel from '../components/AudienceAnalyticsPanel.astro';
+import { mediaBrand, creatorContentPillars } from '../data/media';
+import { brandStatistics } from '../config/brand-statistics';
+import { getInitialYouTubeFeedState } from '../lib/integrations/youtube-feed';
+
+const creatorStats = brandStatistics.find((g) => g.brandKey === 'creator');
+const creatorYouTubeFeed = getInitialYouTubeFeedState({
+  brand: 'creator',
+  channelName: mediaBrand.name,
+  channelUrl: mediaBrand.youtubeChannelUrl,
+  channelId: mediaBrand.youtubeChannelId,
+});
 ---
 
 <BaseLayout
-  title="Media — Figuring Out"
-  description="Faauzan Shah | Figuring Out — separate creator and media brand covering technology, entrepreneurship, business, psychology, and learning."
+  title="Media — Fauzan Shah | Figuring Out"
+  description="Fauzan Shah | Figuring Out — Business, Money, Entrepreneurship & Learning. I’m figuring things out by learning, questioning, and sharing what I discover along the way."
 >
   <header class="text-center max-w-2xl mx-auto mb-14">
     <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-3">
-      Separate Creator Brand
+      Group 2 — Creator Brand
     </p>
     <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
       {mediaBrand.name}
     </h1>
-    <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
+    <p class="mt-3 text-soft font-bold text-sm sm:text-base tracking-wide">
+      {mediaBrand.tagline}
+    </p>
+    <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed italic">
       {mediaBrand.description}
     </p>
     <div class="mt-6 flex flex-wrap justify-center gap-2">
-      {mediaBrand.topics.map((topic) => (
+      {mediaBrand.contentIdentity.map((item) => (
         <span class="px-3 py-1 rounded-[6px] bg-white/[0.04] border border-white/[0.08] text-soft text-xs font-bold">
-          {topic}
+          {item}
         </span>
       ))}
     </div>
   </header>
 
-  <section class="mb-16">
-    <h2 class="text-light font-bold text-2xl sm:text-3xl mb-6">Featured Videos &amp; Dispatches</h2>
+  <!-- Dedicated YouTube Content Section (Latest Videos & Shorts) -->
+  <div class="mb-12">
+    <YouTubeContentFeed
+      channelName={mediaBrand.name}
+      channelHandle="@faauzanshahfiguringout"
+      feed={creatorYouTubeFeed}
+      heading="Latest YouTube Videos & Shorts"
+      description="Published videos and Shorts from the official Fauzan Shah | Figuring Out YouTube channel. Clicking any video opens the original YouTube content."
+    />
+  </div>
+
+  <!-- Instagram & TikTok Content Status (Official APIs required — no fabricated posts) -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+    <article class="glass-card rounded-[20px] p-6 flex flex-col justify-between gap-5">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-orange-brand text-xs font-bold uppercase tracking-widest">
+            Instagram • @faauzanshah_figuringout
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[5px] border bg-amber-500/15 text-amber-300 border-amber-500/30">
+            Authentication required
+          </span>
+        </div>
+        <h2 class="text-light font-bold text-xl">Recent Instagram Posts</h2>
+        <p class="mt-2 text-muted text-sm leading-relaxed">
+          Recent posts and Reels are displayed only through an official, authorized Meta Graph API integration. No placeholder posts or thumbnails are shown.
+        </p>
+      </div>
+      <a
+        href={mediaBrand.instagramProfileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit Fauzan Shah | Figuring Out Instagram profile (@faauzanshah_figuringout) — opens in a new tab"
+        class="btn-outline text-center py-2.5 px-5 text-sm"
+      >
+        Visit Instagram Profile →
+      </a>
+    </article>
+
+    <article class="glass-card rounded-[20px] p-6 flex flex-col justify-between gap-5">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-orange-brand text-xs font-bold uppercase tracking-widest">
+            TikTok • @faauzanshah.figuringout
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[5px] border bg-white/[0.06] text-muted border-white/10">
+            Not yet integrated
+          </span>
+        </div>
+        <h2 class="text-light font-bold text-xl">Recent TikTok Videos</h2>
+        <p class="mt-2 text-muted text-sm leading-relaxed">
+          Official TikTok video embedding and API retrieval are deferred until an approved TikTok developer app integration is connected.
+        </p>
+      </div>
+      <a
+        href={mediaBrand.tiktokProfileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit Fauzan Shah | Figuring Out TikTok profile (@faauzanshah.figuringout) — opens in a new tab"
+        class="btn-outline text-center py-2.5 px-5 text-sm"
+      >
+        Visit TikTok Profile →
+      </a>
+    </article>
+  </section>
+
+  <!-- Creator Content Identity Pillars -->
+  <section class="mb-12">
+    <h2 class="text-light font-bold text-2xl sm:text-3xl mb-6">Content Identity</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {featuredVideos.map((vid) => (
-        <div class="glass-card rounded-[20px] p-6 flex flex-col justify-between gap-4">
-          <div>
-            <p class="text-orange-brand text-xs font-bold uppercase tracking-wider mb-2">
-              {vid.topic}
-            </p>
-            <h3 class="text-light font-bold text-xl leading-snug">{vid.title}</h3>
-            <p class="mt-3 text-muted text-sm leading-relaxed">{vid.description}</p>
-          </div>
-          <a
-            href={vid.youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-outline text-center py-2.5 px-4 text-sm"
-          >
-            Watch on YouTube →
-          </a>
+      {creatorContentPillars.map((pillar) => (
+        <div class="glass-card rounded-[20px] p-6">
+          <h3 class="text-light font-bold text-lg leading-snug">{pillar.title}</h3>
+          <p class="mt-2.5 text-muted text-sm leading-relaxed">{pillar.description}</p>
         </div>
       ))}
     </div>
   </section>
 
-  <section class="border-t border-white/[0.08] pt-12">
-    <h2 class="text-light font-bold text-2xl mb-6">Official Social Profiles</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-      {mediaBrand.socials.map((social) => (
-        <a
-          href={social.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="glass-card rounded-[16px] p-5 flex items-center justify-between transition-colors"
-        >
-          <div>
-            <p class="text-light font-bold text-base">{social.name}</p>
-            <p class="text-muted text-sm">{social.handle}</p>
-          </div>
-          <span class="text-orange-brand font-bold">→</span>
-        </a>
-      ))}
+  <!-- Creator Audience & Reach Analytics Status -->
+  {creatorStats && (
+    <div class="mb-12">
+      <AudienceAnalyticsPanel
+        group={creatorStats}
+        heading="Audience & Reach Status"
+      />
     </div>
+  )}
+
+  <!-- Official Creator Profiles (Strictly separate from Personal & Farm Family) -->
+  <section class="border-t border-white/[0.08] pt-12">
+    <h2 class="text-light font-bold text-2xl mb-2">Official Creator Profiles</h2>
+    <p class="text-muted text-sm mb-6">
+      Only official {mediaBrand.name} accounts belong here. Independent product accounts (such as Farm Family) are kept strictly separate on their own project page.
+    </p>
+    <SocialIcons profiles={mediaBrand.socials} showLabels={true} size="md" />
   </section>
 </BaseLayout>

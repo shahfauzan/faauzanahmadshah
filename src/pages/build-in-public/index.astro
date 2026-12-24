@@ -4,18 +4,18 @@ import { journalEntries } from '../../data/journal';
 ---
 
 <BaseLayout
-  title="Build in Public"
-  description="Chronological development journal documenting Faauzan Ahmad Shah's journey building Farm Family, software projects, and AI workflows."
+  title="Building in Public"
+  description="Genuine product development updates, research, experiments, and progress logs prioritizing Farm Family."
 >
   <header class="max-w-reading mx-auto text-center mb-14">
     <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-3">
       Development Journal
     </p>
     <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
-      Build in Public
+      Building in Public
     </h1>
     <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
-      An honest, chronological log of what I worked on, what I learned, the challenges hit, and what comes next.
+      Genuine product development updates, architecture notes, experiments, and challenges — prioritizing Farm Family.
     </p>
   </header>
 
@@ -26,9 +26,14 @@ import { journalEntries } from '../../data/journal';
         class="block glass-card rounded-[20px] p-7 transition-all group"
       >
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-3">
-          <span class="px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand uppercase">
-            {entry.project}
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand uppercase">
+              {entry.project}
+            </span>
+            <span class="px-2.5 py-1 rounded-[6px] bg-white/[0.05] text-muted border border-white/[0.06]">
+              {entry.category}
+            </span>
+          </div>
           <span class="text-subtle">{entry.date}</span>
         </div>
         <h2 class="text-light font-bold text-2xl group-hover:text-orange-brand transition-colors">
@@ -38,7 +43,7 @@ import { journalEntries } from '../../data/journal';
           {entry.summary}
         </p>
         <p class="mt-4 text-orange-brand font-bold text-sm">
-          Read Entry →
+          Read More →
         </p>
       </a>
     ))}

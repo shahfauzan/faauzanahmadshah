@@ -1,61 +1,64 @@
-export interface FeaturedVideo {
+import { creatorSocialsConfig } from '../config/creator-socials';
+
+export interface MediaContentPillar {
   id: string;
   title: string;
-  topic: string;
   description: string;
-  youtubeUrl: string;
-  embedId?: string;
 }
 
+/**
+ * Creator Brand metadata strictly for Group 2: Fauzan Shah | Figuring Out.
+ * Never mix Farm Family product content or personal social links here.
+ */
 export const mediaBrand = {
-  name: 'Faauzan Shah | Figuring Out',
-  tagline: 'Technology, Entrepreneurship, Business, Psychology & Learning',
+  name: creatorSocialsConfig.brandName,
+  tagline: creatorSocialsConfig.tagline ?? 'Business • Money • Entrepreneurship • Learning',
+  quote:
+    creatorSocialsConfig.quote ??
+    'I’m figuring things out by learning, questioning, and sharing what I discover along the way.',
   description:
-    'A separate creator and media brand where I explore ideas across technology, entrepreneurship, business, psychology, self-improvement, and digital creativity — learning out loud instead of pretending to have every answer.',
-  topics: [
-    'Technology',
-    'Entrepreneurship',
-    'Business',
-    'Psychology',
-    'Self-Improvement',
-    'Learning',
-    'Digital Creativity',
+    '“I’m figuring things out by learning, questioning, and sharing what I discover along the way.”',
+  contentIdentity: creatorSocialsConfig.contentIdentity ?? [
+    'YouTube videos and Shorts',
+    'Ideas, lessons and mental models',
+    'Books, business and self-improvement',
+    'Entrepreneurship and learning',
   ],
-  socials: [
-    { name: 'YouTube', handle: '@fauzanshah', url: 'https://www.youtube.com/@fauzanshah' },
-    { name: 'Instagram', handle: '@fauzan_the_fear', url: 'https://www.instagram.com/fauzan_the_fear/' },
-    { name: 'GitHub', handle: 'shahfauzan', url: 'https://github.com/shahfauzan' },
-  ],
+  youtubeChannelId: creatorSocialsConfig.youtubeChannelId ?? null,
+  youtubeChannelUrl:
+    creatorSocialsConfig.profiles.find((p) => p.id === 'youtube')?.url ?? '',
+  instagramProfileUrl:
+    creatorSocialsConfig.profiles.find((p) => p.id === 'instagram')?.url ?? '',
+  tiktokProfileUrl:
+    creatorSocialsConfig.profiles.find((p) => p.id === 'tiktok')?.url ?? '',
+  facebookProfileUrl:
+    creatorSocialsConfig.profiles.find((p) => p.id === 'facebook')?.url ?? '',
+  telegramProfileUrl:
+    creatorSocialsConfig.profiles.find((p) => p.id === 'telegram')?.url ?? '',
+  socials: creatorSocialsConfig.profiles,
 };
 
 /**
- * Fallback manually curated slots when YOUTUBE_API_KEY is not yet configured.
- * Replace embedId and youtubeUrl with verified published video IDs.
- * No fake view counts, rankings, or fabricated upload dates are displayed.
+ * Content pillars describing what the creator brand publishes.
+ * Does NOT fabricate video IDs, upload dates, thumbnails, or view counts.
  */
-export const featuredVideos: FeaturedVideo[] = [
+export const creatorContentPillars: MediaContentPillar[] = [
   {
-    id: 'featured-1',
-    title: 'Upcoming & Featured YouTube Dispatch',
-    topic: 'Technology & Product Building',
+    id: 'pillar-youtube',
+    title: 'YouTube Videos & Shorts',
     description:
-      'Connect your official YouTube Data API key (YOUTUBE_API_KEY & YOUTUBE_CHANNEL_ID) or add verified video IDs in src/data/media.ts to display live embedded uploads here automatically.',
-    youtubeUrl: 'https://www.youtube.com/@fauzanshah',
+      'Long-form reflections and concise Shorts published on @faauzanshahfiguringout.',
   },
   {
-    id: 'featured-2',
-    title: 'Entrepreneurship & First-Principles Thinking',
-    topic: 'Business & Learning',
+    id: 'pillar-mental-models',
+    title: 'Ideas, Lessons & Mental Models',
     description:
-      'Long-form breakdowns exploring how practical products are conceived, built, and sustained without hype.',
-    youtubeUrl: 'https://www.youtube.com/@fauzanshah',
+      'Structured thinking frameworks and honest takeaways from real-world experimentation.',
   },
   {
-    id: 'featured-3',
-    title: 'AI Workflows & Digital Creativity',
-    topic: 'AI & Systems',
+    id: 'pillar-books-business',
+    title: 'Books, Business & Self-Improvement',
     description:
-      'Experiments documenting real automation workflows, learning systems, and creative tooling.',
-    youtubeUrl: 'https://www.youtube.com/@fauzanshah',
+      'Notes from books, entrepreneurship studies, and practical personal development.',
   },
 ];

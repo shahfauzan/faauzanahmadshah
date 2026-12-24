@@ -1,35 +1,48 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projects, filterCategories } from '../../data/projects';
+import { projectsConfig, projectFilterCategories, type ProjectStatus } from '../../config/projects';
+
+const statusBadgeStyles: Record<ProjectStatus, string> = {
+  Live: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  'In Development': 'bg-orange-brand/15 text-orange-brand border-orange-brand/30',
+  Testing: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  Experimental: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  Planned: 'bg-white/[0.06] text-muted border-white/10',
+  Archived: 'bg-white/[0.04] text-subtle border-white/10',
+};
 ---
 
 <BaseLayout
   title="Projects"
-  description="Genuine software projects, Farm Family agritech platform, AI experiments, and workflows by Faauzan Ahmad Shah."
+  description="Real digital products, web platforms, educational applications, AgriTech tools, and experiments by Faauzan Ahmad Shah."
 >
-  <header class="text-center max-w-2xl mx-auto mb-12">
+  <header class="text-center max-w-3xl mx-auto mb-12">
     <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-3">
-      Portfolio
+      Products &amp; Engineering Portfolio
     </p>
     <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
-      Projects &amp; Experiments
+      Projects &amp; Products
     </h1>
     <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
-      Each project lives with its own scope and identity — including Farm Family as a separate agritech product.
+      Independent platforms, educational tools, AgriTech applications, and experiments — each presented with its verified scope, technology direction, and truthful development status. Creator media lives separately under{' '}
+      <a href="/media" class="text-orange-brand font-bold hover:underline">Media</a>.
     </p>
   </header>
 
-  <div class="flex flex-wrap items-center justify-center gap-3 mb-12" role="tablist" aria-label="Filter projects">
-    {filterCategories.map((cat, idx) => (
+  <!-- Responsive Category Filter Bar (shows only categories with actual projects) -->
+  <div
+    class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-4"
+    role="tablist"
+    aria-label="Filter projects by category"
+  >
+    {projectFilterCategories.map((cat, idx) => (
       <button
         type="button"
         role="tab"
         data-filter={cat.key}
         aria-selected={idx === 0 ? 'true' : 'false'}
-        class={`project-tab px-6 py-2.5 rounded-[8px] text-sm font-bold transition-all ${
-          idx === 0
-            ? 'btn-orange'
-            : 'bg-white/[0.04] text-muted hover:text-light hover:bg-white/[0.08]'
+        class={`project-tab px-4 sm:px-5 py-2.5 rounded-[8px] text-xs sm:text-sm font-bold whitespace-nowrap ${
+          idx === 0 ? 'btn-orange' : 'project-tab-inactive'
         }`}
       >
         {cat.label}
@@ -37,56 +50,127 @@ import { projects, filterCategories } from '../../data/projects';
     ))}
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-    {projects.map((project) => (
+  <p id="projects-count" class="text-center text-subtle text-xs font-semibold mb-10" aria-live="polite">
+    Showing {projectsConfig.length} {projectsConfig.length === 1 ? 'project' : 'projects'}
+  </p>
+
+  <!-- Projects Grid -->
+  <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
+    {projectsConfig.map((project) => (
       <a
         href={`/projects/${project.slug}`}
-        data-category={project.filterKey}
-        class="project-card glass-card rounded-[20px] p-7 flex flex-col justify-between gap-6 transition-all group"
+        data-categories={project.categories.join(',')}
+        class="project-card glass-card h-full rounded-[20px] p-7 flex flex-col justify-between gap-6 hover:-translate-y-1 group"
       >
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand">
+            <span class={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] border ${statusBadgeStyles[project.status]}`}>
               {project.status}
             </span>
-            <span class="text-xs text-subtle font-bold uppercase">{project.category}</span>
+            <span class="text-xs text-subtle font-bold uppercase tracking-wide">
+              {project.accentLabel}
+            </span>
           </div>
+
           <h2 class="text-light font-bold text-2xl group-hover:text-orange-brand transition-colors">
             {project.name}
           </h2>
+          {project.alternateName && (
+            <p class="mt-0.5 text-subtle text-xs font-bold">
+              Also known as: {project.alternateName}
+            </p>
+          )}
+          {project.tagline && (
+            <p class="mt-1.5 text-orange-brand text-xs font-bold uppercase tracking-wider">
+              {project.tagline}
+            </p>
+          )}
+          <p class="mt-1 text-subtle text-xs font-semibold">
+            {project.category}
+          </p>
+
           <p class="mt-3 text-muted text-[15px] leading-relaxed">
             {project.shortDescription}
           </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
+
+          <!-- Platforms -->
+          <div class="mt-4 flex flex-wrap gap-2">
+            {project.platforms.map((platform) => (
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand/90 border border-orange-brand/20">
+                {platform}
+              </span>
+            ))}
+          </div>
+
+          <!-- Technologies -->
+          <div class="mt-3 flex flex-wrap gap-2">
+            {project.technologies.slice(0, 5).map((tech) => (
               <span class="text-xs px-2.5 py-1 rounded-[6px] bg-white/[0.05] text-soft border border-white/[0.06]">
                 {tech}
               </span>
             ))}
           </div>
         </div>
-        <span class="text-orange-brand font-bold text-sm">View Project Details →</span>
+
+        <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between">
+          <span class="text-orange-brand font-bold text-sm">View Project Details →</span>
+          <span class="text-subtle text-xs">{project.features.length} key items</span>
+        </div>
       </a>
     ))}
   </div>
 
+  <p id="projects-empty-state" class="hidden text-center text-muted py-12">
+    No projects found in this category yet.
+  </p>
+
   <script>
     const tabs = document.querySelectorAll<HTMLButtonElement>('.project-tab');
     const cards = document.querySelectorAll<HTMLAnchorElement>('.project-card');
+    const emptyState = document.getElementById('projects-empty-state');
+    const countEl = document.getElementById('projects-count');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let filterTimer: number | undefined;
+
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const filter = tab.dataset.filter;
+        const filter = tab.dataset.filter || 'all';
         tabs.forEach((t) => {
           const active = t === tab;
           t.setAttribute('aria-selected', String(active));
           t.classList.toggle('btn-orange', active);
-          t.classList.toggle('bg-white/[0.04]', !active);
-          t.classList.toggle('text-muted', !active);
+          t.classList.toggle('project-tab-inactive', !active);
         });
-        cards.forEach((card) => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.style.display = show ? '' : 'none';
-        });
+
+        const applyFilter = () => {
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const cats = (card.dataset.categories || '').split(',').filter(Boolean);
+            const show = filter === 'all' || cats.includes(filter);
+            card.style.display = show ? '' : 'none';
+            if (show) {
+              visibleCount++;
+              card.classList.remove('is-filtering-out');
+            }
+          });
+
+          if (countEl) {
+            countEl.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+          }
+          if (emptyState) {
+            emptyState.classList.toggle('hidden', visibleCount > 0);
+          }
+        };
+
+        window.clearTimeout(filterTimer);
+        if (reduceMotion) {
+          applyFilter();
+          return;
+        }
+
+        cards.forEach((card) => card.classList.add('is-filtering-out'));
+        filterTimer = window.setTimeout(applyFilter, 120);
       });
     });
   </script>

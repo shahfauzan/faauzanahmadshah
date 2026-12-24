@@ -1,34 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialIcons from '../components/SocialIcons.astro';
-import { projects, filterCategories } from '../data/projects';
+import { siteConfig } from '../config/site';
+import { projectsConfig, projectFilterCategories } from '../config/projects';
+import { brandStatistics } from '../config/brand-statistics';
 import { journalEntries } from '../data/journal';
-import { mediaBrand, featuredVideos } from '../data/media';
+import { mediaBrand, creatorContentPillars } from '../data/media';
 
-const services = [
+const focusAreas = [
   {
-    title: 'Product Building',
-    desc: 'Designing and building practical digital products from initial concept through working MVP and iteration.',
+    title: 'Product Development',
+    desc: 'Turning real-world problems into structured, maintainable digital products from concept through working releases.',
   },
   {
-    title: 'Web & App Development',
-    desc: 'Fast, responsive web applications and mobile-first experiences built with modern, maintainable architectures.',
+    title: 'Web & Application Development',
+    desc: 'Fast, responsive web applications and mobile-first software built with clean, maintainable architectures.',
   },
   {
     title: 'AI & Automation',
-    desc: 'Practical n8n and LLM workflows that streamline repetitive operations and turn ideas into structured systems.',
+    desc: 'Practical automation and LLM workflows that streamline repetitive tasks while keeping human judgment in control.',
   },
   {
-    title: 'AgriTech & Farm Family',
-    desc: 'Building Farm Family independently to help farming families track field expenses and seasonal profits clearly.',
+    title: 'AgriTech',
+    desc: 'Building Farm Family independently to help farming families in Nepal organize expenses, harvests, sales, and farm records.',
   },
   {
-    title: 'Digital Content & Media',
-    desc: 'Exploring technology, business, psychology, and learning through Faauzan Shah | Figuring Out.',
+    title: 'Digital Product Design',
+    desc: 'Calm, clear, and accessible interfaces shaped around real user workflows rather than unnecessary visual noise.',
   },
   {
-    title: 'SEO & Digital Hubs',
-    desc: 'Semantic structure, Schema.org identity markup, and performance-focused websites built for discoverability.',
+    title: 'Digital Media & Content Creation',
+    desc: 'Sharing ideas and lessons on business, technology, psychology, and learning via Fauzan Shah | Figuring Out.',
+  },
+  {
+    title: 'SEO & Digital Growth',
+    desc: 'Semantic HTML structure, maintainable metadata, and performance-focused websites built for long-term discoverability.',
+  },
+  {
+    title: 'Entrepreneurship',
+    desc: 'First-principles thinking, sustainable product building, and learning through real execution in public.',
   },
 ];
 
@@ -53,16 +63,21 @@ const ringCircumference = 2 * Math.PI * 54;
         <!-- Left Copy -->
         <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
           <p class="text-subtle font-semibold text-xl sm:text-2xl tracking-wide">
-            Hi I am
+            Hi, I am {siteConfig.fullName}.
           </p>
-          <p class="mt-2 text-soft font-bold text-2xl sm:text-[28px] tracking-wide">
-            Faauzan Ahmad Shah
-          </p>
-          <h1 class="mt-4 hero-text-gradient font-black text-4xl sm:text-6xl xl:text-[66px] leading-[1.08] tracking-tight">
-            Founder &amp; Developer
-          </h1>
+
+          <!-- Animated Rotating Professional Identity (zero layout shift) -->
+          <div class="role-rotator-wrapper mt-3 w-full">
+            <h1 class="hero-text-gradient font-black text-3xl sm:text-5xl xl:text-[58px] leading-[1.12] tracking-tight">
+              <span id="role-rotator-text" data-roles={JSON.stringify(siteConfig.rotatingRoles)}>
+                {siteConfig.rotatingRoles[0]}
+              </span>
+              <span class="role-rotator-cursor" aria-hidden="true"></span>
+            </h1>
+          </div>
+
           <p class="mt-4 text-muted text-base sm:text-lg max-w-xl leading-relaxed">
-            Founder | Developer | Entrepreneur | Digital Creator — building practical software products, exploring technology, and documenting my journey.
+            Founder, Software Developer, Entrepreneur and Digital Creator based in Nepal — building practical digital products and documenting what actually works.
           </p>
 
           <!-- Social Icon Circles (Instagram, GitHub, Email, X — gray until hover) -->
@@ -80,44 +95,60 @@ const ringCircumference = 2 * Math.PI * 54;
             </a>
           </div>
 
-          <!-- Identity Highlights Strip (Figma Frame 587:691 — honest labels, no fabricated numbers) -->
-          <div class="mt-12 w-full max-w-xl bg-white/[0.04] border border-white/[0.06] rounded-[8px] p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-0">
-            <div class="sm:pr-6 sm:border-r sm:border-muted/40">
-              <p class="text-orange-brand font-extrabold text-xl">Farm Family</p>
-              <p class="text-soft font-bold text-sm mt-1">Active Build</p>
-            </div>
-            <div class="sm:px-6 sm:border-r sm:border-muted/40">
-              <p class="text-orange-brand font-extrabold text-xl">Figuring Out</p>
-              <p class="text-soft font-bold text-sm mt-1">Media Brand</p>
-            </div>
-            <div class="sm:pl-6">
-              <p class="text-orange-brand font-extrabold text-xl">Nepal</p>
-              <p class="text-soft font-bold text-sm mt-1">Building Globally</p>
-            </div>
+          <!-- Brand & Product Highlights Strip (Centralized, honest stats) -->
+          <div class="mt-12 w-full max-w-2xl bg-white/[0.04] border border-white/[0.06] rounded-[8px] p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-0">
+            {brandStatistics.map((group, idx) => {
+              const primaryMetric = group.metrics[0];
+              const isLast = idx === brandStatistics.length - 1;
+              return (
+                <div class={isLast ? 'sm:pl-5' : idx === 0 ? 'sm:pr-5 sm:border-r sm:border-muted/30' : 'sm:px-5 sm:border-r sm:border-muted/30'}>
+                  <p class="text-orange-brand font-extrabold text-base sm:text-lg leading-snug">
+                    {group.brandName}
+                  </p>
+                  <p class="text-soft font-bold text-xs mt-1">
+                    {primaryMetric?.count ? `${primaryMetric.count}` : group.brandKey === 'community' ? 'Nepal' : 'Independent Brand'}
+                  </p>
+                  <p class="text-subtle text-[11px] mt-0.5 leading-snug">
+                    {group.brandKey === 'farm-family'
+                      ? 'AgriTech Product'
+                      : group.brandKey === 'creator'
+                        ? 'Creator & Media Brand'
+                        : 'Building from Nepal'}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        <!-- Right Visual Portrait Frame (Bigger, zoomed body from bottom to top, spotlight only on portrait) -->
+        <!-- Right Visual Layered Cutout Portrait Emerging Above Circular Backdrop -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="portrait-spotlight w-[340px] h-[470px] sm:w-[440px] sm:h-[600px] xl:w-[500px] xl:h-[660px] rounded-[24px] bg-[#18232e]" data-spotlight>
-            <img
-              src="/images/faauzan-portrait.jpg"
-              alt="Faauzan Ahmad Shah"
-              class="portrait-img portrait-base"
-            />
-            <img
-              src="/images/faauzan-portrait.jpg"
-              alt=""
-              aria-hidden="true"
-              class="portrait-img portrait-clear absolute inset-0"
-            />
+          <div class="hero-portrait-stage">
+            <div class="hero-portrait-circle" aria-hidden="true"></div>
+            <div class="hero-portrait-cutout-wrap" data-spotlight>
+              <img
+                src="/images/faauzan-portrait-cutout.png"
+                alt="Faauzan Ahmad Shah — Founder and Developer"
+                class="hero-portrait-img hero-portrait-base"
+                loading="eager"
+                decoding="async"
+              />
+              <img
+                src="/images/faauzan-portrait-cutout.png"
+                alt=""
+                aria-hidden="true"
+                class="hero-portrait-img hero-portrait-clear"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: CURRENTLY BUILDING & WHAT I DO (Figma Services Grid 587:707) -->
+  <!-- SECTION 2: WHAT I BUILD & FOCUS ON (8 cards — neutral grey by default, orange + scale on hover) -->
   <section id="services" class="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-24">
     <div class="text-center max-w-2xl mx-auto mb-14">
       <h2 class="text-light font-bold text-3xl sm:text-[40px] leading-tight">
@@ -128,20 +159,20 @@ const ringCircumference = 2 * Math.PI * 54;
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-      {services.map((item) => (
-        <div class="glass-card rounded-[24px] p-8 sm:p-9 flex flex-col items-center text-center transition-colors">
-          <div class="w-16 h-16 rounded-full bg-orange-brand/10 flex items-center justify-center mb-5 text-orange-brand">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      {focusAreas.map((item) => (
+        <div class="focus-card rounded-[20px] p-6 sm:p-7 flex flex-col items-center text-center">
+          <div class="focus-card__icon w-14 h-14 rounded-full flex items-center justify-center mb-4" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2L2 7l10 5 10-5-10-5z" />
               <path d="M2 17l10 5 10-5" />
               <path d="M2 12l10 5 10-5" />
             </svg>
           </div>
-          <h3 class="text-orange-brand font-bold text-xl sm:text-2xl mb-3">
+          <h3 class="focus-card__title font-bold text-lg sm:text-xl mb-2.5 leading-snug">
             {item.title}
           </h3>
-          <p class="text-muted text-[15px] leading-relaxed">
+          <p class="focus-card__desc text-sm leading-relaxed">
             {item.desc}
           </p>
         </div>
@@ -156,36 +187,40 @@ const ringCircumference = 2 * Math.PI * 54;
         About Me
       </h2>
       <p class="mt-4 text-subtle text-base sm:text-lg">
-        Founder, Developer, Entrepreneur &amp; Digital Creator
+        Founder, Software Developer, Entrepreneur &amp; Digital Creator
       </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-5 flex justify-center">
-        <div class="portrait-spotlight w-full max-w-[460px] aspect-[3/4] rounded-t-[230px] rounded-b-[24px] bg-[#18232e]" data-spotlight>
+        <div class="portrait-spotlight w-full max-w-[420px] aspect-[3/4] rounded-t-[210px] rounded-b-[24px] bg-[#18232e]" data-spotlight>
           <img
             src="/images/faauzan-portrait.jpg"
-            alt="Faauzan Ahmad Shah — Founder, Developer & Digital Creator"
+            alt="Faauzan Ahmad Shah — Founder, Software Developer and Digital Creator"
             class="portrait-img portrait-base"
+            loading="lazy"
+            decoding="async"
           />
           <img
             src="/images/faauzan-portrait.jpg"
             alt=""
             aria-hidden="true"
             class="portrait-img portrait-clear absolute inset-0"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>
 
       <div class="lg:col-span-7 space-y-5 text-muted text-base sm:text-lg leading-[1.8]">
         <p>
-          I am <strong class="text-light">Faauzan Ahmad Shah</strong> — a founder, software developer, entrepreneur, and digital creator based in Nepal. I enjoy turning real-world problems into practical, maintainable digital products.
+          I am <strong class="text-light">{siteConfig.fullName}</strong> — a founder, software developer, entrepreneur, and digital creator based in Nepal. I enjoy turning real-world problems into practical, maintainable digital products.
         </p>
         <p>
-          My primary product focus is <strong class="text-light">Farm Family</strong>, an independent agritech platform designed to help farming families manage field expenses, inputs, and seasonal profits without complexity.
+          My primary product focus is <a href="/projects/farm-family" class="text-light font-bold hover:text-orange-brand transition-colors">Farm Family</a>, an independent AgriTech platform designed to help farming families organize expenses, harvests, sales, and agricultural activities.
         </p>
         <p>
-          Alongside software building, I run <strong class="text-light">Faauzan Shah | Figuring Out</strong>, a separate media brand exploring technology, entrepreneurship, business, psychology, self-improvement, and learning.
+          Alongside software building, I run <a href="/media" class="text-light font-bold hover:text-orange-brand transition-colors">{siteConfig.creatorBrand}</a>, a separate digital media brand exploring business, money, entrepreneurship, psychology, self-improvement, technology, and building in public.
         </p>
         <div class="pt-4">
           <a href="/about" class="btn-orange inline-flex items-center gap-2 px-8 py-3 text-base">
@@ -202,7 +237,7 @@ const ringCircumference = 2 * Math.PI * 54;
         return (
           <div class="flex flex-col items-center">
             <div class="relative w-[124px] h-[124px] flex items-center justify-center">
-              <svg class="w-full h-full -rotate-90" viewBox="0 0 124 124">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 124 124" aria-hidden="true">
                 <circle
                   cx="62"
                   cy="62"
@@ -243,22 +278,20 @@ const ringCircumference = 2 * Math.PI * 54;
         Selected Projects
       </h2>
       <p class="mt-4 text-subtle text-base sm:text-lg">
-        Independent products, AI experiments, and software systems built with long-term maintainability in mind.
+        Independent products and experiments built with long-term maintainability in mind.
       </p>
     </div>
 
     <!-- Filter Pills -->
     <div class="flex flex-wrap items-center justify-center gap-3 mb-12" role="tablist" aria-label="Filter projects">
-      {filterCategories.map((cat, idx) => (
+      {projectFilterCategories.map((cat, idx) => (
         <button
           type="button"
           role="tab"
           data-filter={cat.key}
           aria-selected={idx === 0 ? 'true' : 'false'}
-          class={`project-tab px-6 py-2.5 rounded-[8px] text-sm sm:text-base font-bold transition-all ${
-            idx === 0
-              ? 'btn-orange'
-              : 'bg-white/[0.04] text-muted hover:text-light hover:bg-white/[0.08]'
+          class={`project-tab px-6 py-2.5 rounded-[8px] text-sm sm:text-base font-bold whitespace-nowrap ${
+            idx === 0 ? 'btn-orange' : 'project-tab-inactive'
           }`}
         >
           {cat.label}
@@ -266,22 +299,29 @@ const ringCircumference = 2 * Math.PI * 54;
       ))}
     </div>
 
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-      {projects.map((project) => (
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7 items-stretch">
+      {projectsConfig.slice(0, 4).map((project) => (
         <a
           href={`/projects/${project.slug}`}
-          data-category={project.filterKey}
-          class="project-card group rounded-[20px] overflow-hidden border border-white/[0.06] bg-white/[0.04] hover:border-orange-brand/50 transition-all flex flex-col"
+          data-categories={project.categories.join(',')}
+          class="project-card group h-full rounded-[20px] overflow-hidden border border-white/[0.06] bg-white/[0.04] hover:border-orange-brand/50 flex flex-col"
         >
-          <div class="aspect-[4/3] bg-gradient-to-br from-white/[0.06] via-obsidian to-orange-brand/10 p-6 flex flex-col justify-between">
-            <span class="self-start text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-obsidian/70 border border-white/10 text-orange-brand">
-              {project.status}
-            </span>
-            <div>
-              <p class="text-subtle text-xs font-bold uppercase tracking-wider mb-1">
+          <div class="aspect-[16/9] bg-gradient-to-br from-white/[0.06] via-obsidian to-orange-brand/10 p-6 sm:p-7 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-obsidian/70 border border-white/10 text-orange-brand">
+                {project.status}
+              </span>
+              <span class="text-xs font-bold uppercase tracking-wider text-subtle">
                 {project.accentLabel}
-              </p>
-              <p class="text-soft text-sm leading-relaxed line-clamp-3">
+              </span>
+            </div>
+            <div>
+              {project.tagline && (
+                <p class="text-orange-brand font-bold text-xs uppercase tracking-wider mb-1.5">
+                  {project.tagline}
+                </p>
+              )}
+              <p class="text-soft text-sm sm:text-base leading-relaxed line-clamp-3">
                 {project.shortDescription}
               </p>
             </div>
@@ -291,7 +331,7 @@ const ringCircumference = 2 * Math.PI * 54;
               {project.name}
             </span>
             <span class="text-muted text-sm shrink-0">
-              {project.category}
+              View Details →
             </span>
           </div>
         </a>
@@ -305,17 +345,20 @@ const ringCircumference = 2 * Math.PI * 54;
     </div>
   </section>
 
-  <!-- SECTION 5: CREATOR & MEDIA HUB (Faauzan Shah | Figuring Out) -->
+  <!-- SECTION 5: CREATOR & MEDIA HUB (Fauzan Shah | Figuring Out) -->
   <section class="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 border-t border-white/[0.06]">
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
       <div>
         <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-2">
-          Separate Creator Brand
+          Group 2 — Separate Creator Brand
         </p>
         <h2 class="text-light font-bold text-3xl sm:text-[38px] leading-tight">
           {mediaBrand.name}
         </h2>
-        <p class="mt-3 text-muted text-base max-w-2xl leading-relaxed">
+        <p class="mt-2 text-soft font-bold text-sm tracking-wide">
+          {mediaBrand.tagline}
+        </p>
+        <p class="mt-2.5 text-muted text-base max-w-2xl leading-relaxed italic">
           {mediaBrand.description}
         </p>
       </div>
@@ -325,41 +368,39 @@ const ringCircumference = 2 * Math.PI * 54;
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {featuredVideos.map((vid) => (
+      {creatorContentPillars.map((pillar) => (
         <div class="glass-card rounded-[20px] p-6 flex flex-col justify-between gap-4 transition-colors">
           <div>
             <p class="text-orange-brand text-xs font-bold uppercase tracking-wider mb-2">
-              {vid.topic}
+              {mediaBrand.name}
             </p>
             <h3 class="text-light font-bold text-lg leading-snug">
-              {vid.title}
+              {pillar.title}
             </h3>
             <p class="mt-2.5 text-muted text-sm leading-relaxed">
-              {vid.description}
+              {pillar.description}
             </p>
           </div>
           <a
-            href={vid.youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/media"
             class="text-orange-brand font-bold text-sm hover:underline inline-flex items-center gap-1.5"
           >
-            Watch on YouTube →
+            View Channel &amp; Profiles →
           </a>
         </div>
       ))}
     </div>
   </section>
 
-  <!-- SECTION 6: BUILD IN PUBLIC -->
+  <!-- SECTION 6: BUILDING IN PUBLIC -->
   <section class="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 border-t border-white/[0.06]">
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
       <div>
         <h2 class="text-light font-bold text-3xl sm:text-[38px] leading-tight">
-          Build in Public
+          Building in Public
         </h2>
         <p class="mt-3 text-muted text-base max-w-xl">
-          Chronological notes documenting what I am building, learning, and figuring out.
+          Genuine product development updates, challenges, and lessons — prioritizing Farm Family.
         </p>
       </div>
       <a href="/build-in-public" class="btn-outline px-6 py-2.5 text-sm whitespace-nowrap self-start md:self-auto">
@@ -367,18 +408,18 @@ const ringCircumference = 2 * Math.PI * 54;
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {latestJournal.map((entry) => (
         <a
           href={`/build-in-public/${entry.slug}`}
-          class="glass-card rounded-[20px] p-6 flex flex-col justify-between transition-colors group"
+          class="glass-card rounded-[20px] p-6 sm:p-7 flex flex-col justify-between transition-colors group"
         >
           <div>
             <div class="flex items-center justify-between gap-2 text-xs font-bold mb-3">
               <span class="text-orange-brand uppercase">{entry.project}</span>
               <span class="text-subtle">{entry.date}</span>
             </div>
-            <h3 class="text-light font-bold text-lg leading-snug group-hover:text-orange-brand transition-colors">
+            <h3 class="text-light font-bold text-lg sm:text-xl leading-snug group-hover:text-orange-brand transition-colors">
               {entry.title}
             </h3>
             <p class="mt-2.5 text-muted text-sm leading-relaxed">
@@ -407,6 +448,7 @@ const ringCircumference = 2 * Math.PI * 54;
         <input
           type="text"
           name="name"
+          aria-label="Name"
           placeholder="Name"
           required
           class="w-full bg-white/[0.04] border border-white/[0.06] rounded-[8px] px-6 py-3.5 text-light placeholder:text-muted focus:border-orange-brand focus:outline-none"
@@ -414,6 +456,7 @@ const ringCircumference = 2 * Math.PI * 54;
         <input
           type="email"
           name="email"
+          aria-label="Email"
           placeholder="Email"
           required
           class="w-full bg-white/[0.04] border border-white/[0.06] rounded-[8px] px-6 py-3.5 text-light placeholder:text-muted focus:border-orange-brand focus:outline-none"
@@ -424,6 +467,7 @@ const ringCircumference = 2 * Math.PI * 54;
         <input
           type="tel"
           name="phone"
+          aria-label="Phone Number (Optional)"
           placeholder="Phone Number (Optional)"
           class="w-full bg-white/[0.04] border border-white/[0.06] rounded-[8px] px-6 py-3.5 text-light placeholder:text-muted focus:border-orange-brand focus:outline-none"
         />
@@ -445,11 +489,13 @@ const ringCircumference = 2 * Math.PI * 54;
         <input
           type="text"
           name="timeline"
+          aria-label="Timeline (Optional)"
           placeholder="Timeline (Optional)"
           class="w-full bg-white/[0.04] border border-white/[0.06] rounded-[8px] px-6 py-3.5 text-light placeholder:text-muted focus:border-orange-brand focus:outline-none"
         />
         <textarea
           name="details"
+          aria-label="Project Details"
           rows="5"
           placeholder="Project Details..."
           required
@@ -458,7 +504,7 @@ const ringCircumference = 2 * Math.PI * 54;
       </div>
 
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p id="home-form-status" class="text-sm text-orange-brand" role="status"></p>
+        <p id="home-form-status" class="text-sm text-orange-brand" role="status" aria-live="polite"></p>
         <button type="submit" class="btn-outline px-10 py-3 text-base sm:ml-auto">
           Send
         </button>
@@ -467,51 +513,130 @@ const ringCircumference = 2 * Math.PI * 54;
   </section>
 
   <script>
-    // Portfolio filter tabs
+    // Rotating hero role title with typing animation & reduced-motion support
+    const roleEl = document.getElementById('role-rotator-text');
+    if (roleEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let roles: string[] = [];
+      try {
+        roles = JSON.parse(roleEl.dataset.roles || '[]');
+      } catch {
+        roles = [];
+      }
+      if (roles.length > 1) {
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let deleting = false;
+
+        const tick = () => {
+          const current = roles[roleIndex];
+          if (!deleting) {
+            charIndex++;
+            roleEl.textContent = current.slice(0, charIndex);
+            if (charIndex >= current.length) {
+              deleting = true;
+              window.setTimeout(tick, 1800);
+              return;
+            }
+            window.setTimeout(tick, 68);
+          } else {
+            charIndex--;
+            roleEl.textContent = current.slice(0, charIndex);
+            if (charIndex <= 0) {
+              deleting = false;
+              roleIndex = (roleIndex + 1) % roles.length;
+              window.setTimeout(tick, 280);
+              return;
+            }
+            window.setTimeout(tick, 38);
+          }
+        };
+
+        window.setTimeout(() => {
+          deleting = true;
+          tick();
+        }, 2000);
+      }
+    }
+
+    // Portfolio filter tabs with smooth transitions
     const tabs = document.querySelectorAll<HTMLButtonElement>('.project-tab');
     const cards = document.querySelectorAll<HTMLAnchorElement>('.project-card');
+    const reduceMotionFilter = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let homeFilterTimer: number | undefined;
+
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const filter = tab.dataset.filter;
+        const filter = tab.dataset.filter || 'all';
         tabs.forEach((t) => {
           const active = t === tab;
           t.setAttribute('aria-selected', String(active));
           t.classList.toggle('btn-orange', active);
-          t.classList.toggle('bg-white/[0.04]', !active);
-          t.classList.toggle('text-muted', !active);
+          t.classList.toggle('project-tab-inactive', !active);
         });
-        cards.forEach((card) => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.style.display = show ? '' : 'none';
-        });
+
+        const applyFilter = () => {
+          cards.forEach((card) => {
+            const cats = (card.dataset.categories || '').split(',').filter(Boolean);
+            const show = filter === 'all' || cats.includes(filter);
+            card.style.display = show ? '' : 'none';
+            if (show) card.classList.remove('is-filtering-out');
+          });
+        };
+
+        window.clearTimeout(homeFilterTimer);
+        if (reduceMotionFilter) {
+          applyFilter();
+          return;
+        }
+        cards.forEach((card) => card.classList.add('is-filtering-out'));
+        homeFilterTimer = window.setTimeout(applyFilter, 120);
       });
     });
 
-    // Contact form validation feedback
+    // Contact form client-side validation only (Phase 2 handles live delivery)
     const form = document.getElementById('home-contact-form') as HTMLFormElement | null;
     const status = document.getElementById('home-form-status');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
+        if (status) status.textContent = 'Please complete the required fields with a valid email.';
         return;
       }
       if (status) {
         status.textContent =
-          'Message validated! Connect a server endpoint (Netlify Forms / Supabase / Resend) before production launch, or email faauzanahmadshah@gmail.com.';
+          'Input validated (frontend preview only — live submission will be connected in Phase 2). You can also email faauzanahmadshah@gmail.com.';
       }
       form.reset();
     });
 
-    // Cursor spotlight reveal for portraits
-    document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        el.style.setProperty('--mx', `${x}%`);
-        el.style.setProperty('--my', `${y}%`);
+    // Smooth, zero-offset cursor spotlight tracking using rAF (disabled on touch/reduced-motion)
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (canHover && !reduceMotion) {
+      document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((el) => {
+        let rafId: number | null = null;
+        let lastX = 0;
+        let lastY = 0;
+
+        el.addEventListener(
+          'pointermove',
+          (e) => {
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (rafId !== null) return;
+            rafId = window.requestAnimationFrame(() => {
+              const rect = el.getBoundingClientRect();
+              const x = lastX - rect.left;
+              const y = lastY - rect.top;
+              el.style.setProperty('--mx', `${x}px`);
+              el.style.setProperty('--my', `${y}px`);
+              rafId = null;
+            });
+          },
+          { passive: true }
+        );
       });
-    });
+    }
   </script>
 </BaseLayout>

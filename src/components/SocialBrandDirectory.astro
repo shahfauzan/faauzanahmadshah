@@ -1,0 +1,129 @@
+---
+import SocialIcons from './SocialIcons.astro';
+import {
+  personalSocialsConfig,
+  PERSONAL_WHATSAPP_NUMBER,
+  PERSONAL_WHATSAPP_URL,
+} from '../config/personal-socials';
+import { creatorSocialsConfig } from '../config/creator-socials';
+import { farmFamilySocialsConfig } from '../config/farm-family-socials';
+
+interface Props {
+  /** Show direct WhatsApp shortcut button in Group 1 header. */
+  showWhatsAppButton?: boolean;
+}
+
+const { showWhatsAppButton = false } = Astro.props;
+---
+
+<div class="space-y-12" aria-label="Official social media profiles by brand">
+  <!-- GROUP 1 — Personal Identity -->
+  <div class="glass-card rounded-[24px] p-6 sm:p-8" data-brand-group="personal">
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+      <div class="min-w-0">
+        <p class="text-orange-brand text-xs font-bold uppercase tracking-widest mb-1.5">
+          {personalSocialsConfig.groupLabel}
+        </p>
+        <h2 class="text-light font-bold text-2xl leading-tight">
+          {personalSocialsConfig.brandName}
+        </h2>
+        <p class="text-muted text-sm mt-1.5 max-w-xl leading-relaxed">
+          {personalSocialsConfig.description}
+        </p>
+      </div>
+      {showWhatsAppButton && (
+        <a
+          href={PERSONAL_WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Chat on WhatsApp (${PERSONAL_WHATSAPP_NUMBER}) — opens in a new tab`}
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] font-bold text-sm text-white transition-transform hover:-translate-y-0.5 shrink-0"
+          style="background-color: #25D366;"
+        >
+          WhatsApp: {PERSONAL_WHATSAPP_NUMBER}
+        </a>
+      )}
+    </div>
+    <SocialIcons profiles={personalSocialsConfig.profiles} showLabels={true} size="md" />
+  </div>
+
+  <!-- GROUP 2 — Creator Brand -->
+  <div class="glass-card rounded-[24px] p-6 sm:p-8" data-brand-group="creator">
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+      <div class="min-w-0">
+        <p class="text-orange-brand text-xs font-bold uppercase tracking-widest mb-1.5">
+          {creatorSocialsConfig.groupLabel}
+        </p>
+        <h2 class="text-light font-bold text-2xl leading-tight">
+          {creatorSocialsConfig.brandName}
+        </h2>
+        {creatorSocialsConfig.tagline && (
+          <p class="text-soft text-xs font-bold tracking-wide mt-2">
+            {creatorSocialsConfig.tagline}
+          </p>
+        )}
+        <p class="text-muted text-sm mt-1.5 max-w-xl leading-relaxed">
+          “{creatorSocialsConfig.description}”
+        </p>
+        {creatorSocialsConfig.contentIdentity && creatorSocialsConfig.contentIdentity.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-2">
+            {creatorSocialsConfig.contentIdentity.map((item) => (
+              <span class="px-2.5 py-1 rounded-[6px] bg-white/[0.04] border border-white/[0.08] text-soft text-[11px] font-bold">
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+      <a
+        href="/media"
+        class="btn-outline inline-flex items-center justify-center px-5 py-2.5 text-sm shrink-0 whitespace-nowrap"
+      >
+        Open Media Hub →
+      </a>
+    </div>
+    <SocialIcons profiles={creatorSocialsConfig.profiles} showLabels={true} size="md" />
+  </div>
+
+  <!-- GROUP 3 — Product Brand (Independent) -->
+  <div class="glass-card rounded-[24px] p-6 sm:p-8" data-brand-group="farm-family">
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+      <div class="min-w-0">
+        <p class="text-orange-brand text-xs font-bold uppercase tracking-widest mb-1.5">
+          {farmFamilySocialsConfig.groupLabel}
+        </p>
+        <h2 class="text-light font-bold text-2xl leading-tight">
+          {farmFamilySocialsConfig.brandName}
+        </h2>
+        {farmFamilySocialsConfig.tagline && (
+          <p class="text-soft text-xs font-bold tracking-wide mt-2">
+            {farmFamilySocialsConfig.tagline}
+          </p>
+        )}
+        <p class="text-muted text-sm mt-1.5 max-w-xl leading-relaxed">
+          {farmFamilySocialsConfig.description}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        {farmFamilySocialsConfig.websiteUrl && (
+          <a
+            href={farmFamilySocialsConfig.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Farm Family official website — opens in a new tab"
+            class="btn-orange inline-flex items-center justify-center px-5 py-2.5 text-sm whitespace-nowrap"
+          >
+            Visit Website →
+          </a>
+        )}
+        <a
+          href="/projects/farm-family"
+          class="btn-outline inline-flex items-center justify-center px-5 py-2.5 text-sm whitespace-nowrap"
+        >
+          Project Details →
+        </a>
+      </div>
+    </div>
+    <SocialIcons profiles={farmFamilySocialsConfig.profiles} showLabels={true} size="md" />
+  </div>
+</div>
