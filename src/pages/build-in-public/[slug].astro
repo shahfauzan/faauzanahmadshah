@@ -23,6 +23,7 @@ const { entry } = Astro.props;
     </a>
 
     <header class="mt-6 pb-8 border-b border-white/[0.08]">
+      {entry.status && <p class="inline-flex mb-4 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300">{entry.status}</p>}
       <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-4">
         <span class="px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand uppercase">
           {entry.project}
@@ -46,6 +47,7 @@ const { entry } = Astro.props;
           <img src={entry.image} alt={entry.title} class="w-full h-auto object-cover" loading="lazy" />
         </figure>
       )}
+      {entry.video && <video src={entry.video} controls preload="metadata" class="w-full rounded-[16px] border border-white/10" aria-label={`${entry.title} video`}></video>}
 
       <section>
         <h2 class="text-orange-brand font-bold text-xl mb-3">What I Worked On</h2>
@@ -95,6 +97,7 @@ const { entry } = Astro.props;
           </a>
         </div>
       )}
+      {entry.articleSlug && <aside class="glass-card rounded-[16px] p-5"><p class="text-subtle text-xs uppercase tracking-wider font-bold">Related Note</p><a href={`/notes/${entry.articleSlug}`} class="text-light font-bold hover:text-orange-brand">Read the related draft →</a></aside>}
     </div>
   </article>
 </BaseLayout>

@@ -1,59 +1,40 @@
 export interface NoteArticle {
-  slug: string;
-  title: string;
-  date: string;
-  isoDate: string;
-  category: string;
-  readTime: string;
-  description: string;
-  content: string[];
+  slug: string; title: string; date: string; isoDate: string; category: string; readTime: string;
+  description: string; content: string[]; tags: string[]; relatedProjects: string[]; status: 'Draft — awaiting approval';
 }
 
-export const notes: NoteArticle[] = [
-  {
-    slug: 'offline-first-software-nepal',
-    title: 'Designing Offline-First Software for Real Field Conditions',
-    date: 'DEC 2026',
-    isoDate: '2026-12-12',
-    category: 'Product Development',
-    readTime: '4 min read',
-    description:
-      'Why building Farm Family required rethinking sync, low-bandwidth payloads, and clear visual input for patchy connectivity.',
-    content: [
-      'Most software assumes fast Wi-Fi, modern flagship phones, and uninterrupted attention. Out in the field, none of those assumptions hold up.',
-      'When designing Farm Family, the first constraint was clear: logging fertilizer or labor expenses cannot wait for a spinning loader. Every core action has to succeed immediately on the device, store locally, and reconcile quietly whenever a signal returns.',
-      'Offline-first is not just a caching trick — it changes your product architecture from the database upward. Records need client-generated IDs, clear sync timestamps, and compact payloads that respect mobile data.',
-      'Equally important is the interface itself. Fewer fields, clear visual cues, and multi-language readiness make the difference between an app that is opened once and a tool that becomes part of every season.',
-    ],
-  },
-  {
-    slug: 'first-principles-business-math',
-    title: 'First-Principles Business Math: Sales Minus Expenses Equals Profit',
-    date: 'NOV 2026',
-    isoDate: '2026-11-05',
-    category: 'Business',
-    readTime: '4 min read',
-    description:
-      'Whether you are running a software product or managing a seasonal harvest, every sustainable venture comes down to clear unit economics.',
-    content: [
-      'It is easy to get distracted by vanity metrics — downloads, views, or impressions. At the end of a season or quarter, only one equation decides whether you can keep building: Sales minus Expenses equals Profit.',
-      'For smallholder farming families, expenses are scattered across seeds, fertilizer, irrigation, and labor, often paid weeks before a harvest is sold. Without a simple ledger, profit becomes a guess.',
-      'The same principle applies to builders and founders. Track your real costs, keep overhead low, and focus on solving measurable problems.',
-    ],
-  },
-  {
-    slug: 'why-building-in-public-works',
-    title: 'Why Building in Public Beats Waiting for Perfection',
-    date: 'OCT 2026',
-    isoDate: '2026-10-18',
-    category: 'Learning',
-    readTime: '3 min read',
-    description:
-      'Sharing genuine progress, real challenges, and honest lessons builds trust faster than polishing in isolation.',
-    content: [
-      'Waiting until everything is finished before sharing your work feels safe, yet it delays the only thing that actually improves a product: feedback from real people.',
-      'Sharing what I am building before it is polished opens conversations with peers, users, and collaborators I would not have met otherwise.',
-      'Build the smallest honest version, write down what broke, improve it, and repeat.',
-    ],
-  },
+type DraftSeed = { title: string; category: string; focus: string; example: string; lesson: string; projects?: string[] };
+const seeds: DraftSeed[] = [
+  { title:'Why Building in Public Is Better Than Waiting for Perfection', category:'Building in Public', focus:'Sharing work while it is still developing can make the learning process visible and invite useful questions.', example:'A product such as Farm Family has decisions around records, connectivity, and family workflows that can be discussed as questions before they are presented as settled answers.', lesson:'Share a clear snapshot of what is known, what is uncertain, and what changed. Public progress should be honest enough that a reader can tell exploration from a finished feature.' },
+  { title:'Question Everything and Understand the Game', category:'Business & Strategy', focus:'Before acting inside a system, it helps to understand its rules, incentives, and constraints.', example:'When evaluating a product workflow, ask who performs each step, what information they have, and what happens when the expected path fails.', lesson:'Questioning assumptions is a method for better observation. It is not proof that every system is secretly working against you.' },
+  { title:'Why I Prefer Rethinking Before Building', category:'Product Development', focus:'A pause before implementation can expose a mistaken problem statement or an unnecessary feature.', example:'For an offline-capable farm record, first ask what the user should be able to do without a connection and what feedback they need afterward.', lesson:'Rethinking is productive when it narrows uncertainty and ends in a testable decision. Endless reconsideration needs a stopping rule too.' },
+  { title:'Learning Through Building Real Products', category:'Learning', focus:'A real product creates practical constraints that abstract study may not reveal.', example:'A records product raises questions about data entry, error recovery, terminology, and connectivity that have to be considered together.', lesson:'Building can teach, but only when assumptions are checked and outcomes are reviewed. Shipping code alone is not the same as learning.' },
+  { title:'The Difference Between Having an Idea and Building a Product', category:'Product Development', focus:'An idea describes a possibility; a product must help someone complete a task reliably.', example:'A directory concept becomes more concrete when each item has useful information, a clear destination, and a way to return to it.', lesson:'Move from a claim about an idea to a small workflow that can be inspected, used, and improved.' },
+  { title:'What Building Farm Family Is Teaching Me About Product Development', category:'Farm Family', focus:'Farm Family brings product questions into the context of agricultural records and family workflows.', example:'Expense, harvest, and sales records need to make sense together, while the Android application remains the primary product and the website complementary.', lesson:'Product decisions should follow the people and conditions involved. Specific implementation claims need verification.' , projects:['farm-family'] },
+  { title:'Why Offline-First Thinking Matters for Real-World Applications', category:'Farm Family', focus:'Connectivity assumptions influence whether a user can complete a task at the moment it matters.', example:'For field entry, consider what happens when a device loses signal after a person enters a record and how the interface communicates its state.', lesson:'Offline-first is a product behavior question as much as a technical one. Define failure and recovery before promising reliability.', projects:['farm-family'] },
+  { title:'Thinking About Local Storage, Synchronization and Data Reliability', category:'Engineering', focus:'Local data and remote synchronization create a chain of decisions about identity, ordering, conflicts, and recovery.', example:'A record may be edited on a device before it reconnects, so the product needs a clear rule for how that update is reconciled.', lesson:'Do not treat a successful save on one device as proof of reliable synchronization. Test the full lifecycle and communicate its state.', projects:['farm-family'] },
+  { title:'How I Approach Problems Before Writing Code', category:'Product Development', focus:'A useful problem statement keeps implementation attached to a person, a task, and a constraint.', example:'Describe the task, current friction, context, and what a successful outcome would look like before selecting a library or data model.', lesson:'The goal is not to avoid code; it is to make the first code change answer a question that matters.' },
+  { title:'Why I Want to Build Products Instead of Just Collecting Ideas', category:'Entrepreneurship', focus:'Ideas become more informative when they are turned into something people can inspect and use.', example:'A product detail page can test whether people understand what a tool does and where to access it.', lesson:'Choose a small next step that tests the idea. Treat a weak response as information, not as a personal verdict.' },
+  { title:'Learning Business Through Books, Observation and Experimentation', category:'Business & Learning', focus:'Business understanding can grow through reading, watching how systems behave, and testing small assumptions.', example:'A product directory makes questions about discovery, trust, updates, and access visible as practical design decisions.', lesson:'A framework is a starting lens. Compare it with evidence and keep track of what it does not explain.' },
+  { title:'What I Am Learning From The 48 Laws of Power', category:'Books & Reflection', focus:'This draft is a framework for critical reflection on the book’s ideas, scope, and limitations.', example:'A principle about strategy can be examined by asking what assumptions it makes about people, context, and incentives.', lesson:'Do not adopt a memorable rule just because it is memorable. Reading status and personal conclusions need to be added only after they are true.', },
+  { title:'Building a Creator Identity Around Learning and Sharing', category:'Creator Practice', focus:'Fauzan Shah | Figuring Out is positioned around business, money, entrepreneurship, and learning.', example:'A project question can become a post by explaining the uncertainty, the options considered, and what evidence would change the decision.', lesson:'A creator identity is clearer when topics connect to a consistent point of view without claiming expertise or outcomes that are not established.' },
+  { title:'Why Consistency Matters More Than Waiting for the Perfect Moment', category:'Learning', focus:'Consistency can create a dependable practice while leaving room to improve the work over time.', example:'A modest publishing cadence can make it possible to review what was useful and refine the next piece.', lesson:'Consistency is not a reason to publish filler. Set a repeatable minimum that still respects accuracy and reader value.' },
+  { title:'Understanding the Difference Between Attention and Value', category:'Content Strategy', focus:'Attention measures whether something was noticed; value asks whether it helped someone.', example:'A short video may attract a click, but its clarity and usefulness require a different review.', lesson:'Use reach as one signal, not the definition of success. Decide what benefit the content intends to provide.' },
+  { title:'My Approach to Learning Technology as a Self-Directed Learner', category:'Technology', focus:'Self-directed learning works better when a topic is tied to a question and a small practical exercise.', example:'Instead of collecting tools, build a limited workflow and inspect where the tool helps or adds complexity.', lesson:'Write down what was learned, what remains unclear, and what to verify next. Avoid implying a formal credential or mastery.' },
+  { title:'The Importance of Questioning Your Own Assumptions', category:'Thinking', focus:'Assumptions are useful shortcuts until they quietly become product requirements.', example:'A designer might assume every user has a stable connection or understands the same farm terminology.', lesson:'Make assumptions visible, rank them by risk, and seek evidence for the ones that could cause the most harm.' },
+  { title:'From Small Experiments to Practical Digital Products', category:'Product Development', focus:'Small experiments can reduce uncertainty before a larger product commitment.', example:'A simple prototype of a record entry flow can reveal confusing fields before synchronization and analytics are added.', lesson:'An experiment needs a question and a way to interpret the result. Keep prototypes distinct from production capability.' },
+  { title:'What It Means to Understand the Game Before Playing It', category:'Business & Strategy', focus:'Understanding the game means learning the incentives and constraints that shape available choices.', example:'Before choosing a distribution workflow, examine who controls the channel, what users need, and what maintenance is required.', lesson:'Context informs strategy, but no framework removes uncertainty. Update beliefs when evidence changes.' },
+  { title:'Why Good Product Decisions Require More Than Good Code', category:'Product Development', focus:'Technical quality matters, but a product decision also depends on user needs, constraints, and maintenance.', example:'A robust sync engine is not useful if people cannot understand whether a record was saved or how to recover it.', lesson:'Evaluate decisions across usefulness, clarity, reliability, and cost. Code quality supports a product outcome; it does not replace one.' },
 ];
+
+export const notes: NoteArticle[] = seeds.map((seed, index) => ({
+  slug: seed.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+  title: seed.title, date: 'Draft — awaiting approval', isoDate: '', category: seed.category, readTime: 'Draft',
+  description: seed.focus,
+  content: [
+    `${seed.focus} This article is a working draft, so its purpose is to make the reasoning visible while keeping open questions explicit.`,
+    `${seed.example} The example is a way to examine the idea, not a claim that a particular feature, outcome, or personal experience has already been verified. A practical review should identify the people involved, the constraints, and the evidence that could change the conclusion.`,
+    `${seed.lesson} A useful next step is to turn the argument into a question that can be checked in practice, then revise the explanation when better information is available. The final article should preserve that distinction between what is known, what is being explored, and what remains uncertain.`,
+  ],
+  tags: [seed.category, 'Draft', 'Learning'], relatedProjects: seed.projects ?? [], status: 'Draft — awaiting approval',
+}));

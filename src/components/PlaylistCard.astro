@@ -1,0 +1,13 @@
+---
+interface Props { title: string; description?: string; thumbnail?: string; videoCount?: number; url?: string }
+const { title, description, thumbnail, videoCount, url } = Astro.props;
+---
+<article class="glass-card rounded-[16px] overflow-hidden">
+  {thumbnail && <img src={thumbnail} alt="" class="w-full aspect-video object-cover" loading="lazy" />}
+  <div class="p-5">
+    <h3 class="text-light font-bold">{title}</h3>
+    {description && <p class="text-muted text-sm mt-2">{description}</p>}
+    {typeof videoCount === 'number' && <p class="text-subtle text-xs mt-3">{videoCount} videos</p>}
+    {url ? <a href={url} target="_blank" rel="noopener noreferrer" class="btn-outline inline-flex mt-4 px-4 py-2 text-sm">Open Playlist ↗</a> : <span class="inline-flex mt-4 text-xs text-subtle">Playlist URL awaiting confirmation</span>}
+  </div>
+</article>

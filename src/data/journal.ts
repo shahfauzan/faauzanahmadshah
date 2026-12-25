@@ -1,78 +1,15 @@
 export interface JournalEntry {
-  slug: string;
-  title: string;
-  date: string;
-  isoDate: string;
-  category: string;
-  project: string;
-  projectSlug?: string;
-  image?: string;
-  summary: string;
-  workedOn: string[];
-  learned: string[];
-  challenges: string[];
-  progress: string;
-  nextSteps: string[];
+  slug: string; title: string; date: string; isoDate: string; category: string; project: string;
+  projectSlug?: string; image?: string; video?: string; articleSlug?: string; summary: string; workedOn: string[]; learned: string[];
+  challenges: string[]; progress: string; nextSteps: string[]; status?: 'Draft — awaiting approval';
 }
 
-/**
- * Genuine product development, research, experiments, and progress updates.
- * Farm Family updates are prioritized here.
- * Removed generic portfolio alignment and social media workflow placeholder entries.
- * Do not fabricate development dates or unverified milestones.
- */
+/** Proposed Building in Public topics. They remain drafts and have no invented publication dates. */
 export const journalEntries: JournalEntry[] = [
-  {
-    slug: 'offline-first-architecture-farm-family',
-    title: 'Designing Offline-First Field Entry for Farm Family',
-    date: 'DEC 2026',
-    isoDate: '2026-12-18',
-    category: 'Architecture & Data Reliability',
-    project: 'Farm Family',
-    projectSlug: 'farm-family',
-    summary:
-      'Rethinking local storage and synchronization so farming families never lose an expense, harvest, or sales entry when mobile connectivity drops.',
-    workedOn: [
-      'Mapped out the core farm record data model centered on expenses, harvests, sales, and agricultural activities.',
-      'Simplified mobile input screens to require fewer taps and clearer labels for field conditions.',
-    ],
-    learned: [
-      'Offline-first is a data-model decision, not just a caching layer added at the end.',
-      'Clarity and low cognitive load matter far more than squeezing extra features onto one screen.',
-    ],
-    challenges: [
-      'Handling record sync conflicts gracefully when a device reconnects after being offline.',
-      'Keeping local storage predictable and reliable across lower-end Android devices.',
-    ],
-    progress: 'Ongoing Android and web synchronization design and testing.',
-    nextSteps: [
-      'Validate local-to-Supabase sync behavior on real mobile connections.',
-      'Gather guided UI feedback from early farming family testers.',
-    ],
-  },
-  {
-    slug: 'improving-data-reliability-farm-family',
-    title: 'Product Design Decisions & Data Reliability in Farm Family',
-    date: 'PENDING DATE',
-    isoDate: '2026-12-01',
-    category: 'Product Design',
-    project: 'Farm Family',
-    projectSlug: 'farm-family',
-    summary:
-      'Exploring how clear visual structure, conservative validation, and simple family-oriented workflows reduce recording errors.',
-    workedOn: [
-      'Documented core user flows for recording farm expenses, harvests, and seasonal sales.',
-      'Reviewed validation rules to prevent silent missing entries or ambiguous units.',
-    ],
-    learned: [
-      'Good product design in AgriTech prioritizes trust and recoverability over visual complexity.',
-    ],
-    challenges: [
-      'Supporting varied farming workflows while keeping the everyday interface calm and simple.',
-    ],
-    progress: 'Iterative product design and workflow refinement.',
-    nextSteps: [
-      'Incorporate findings from upcoming field trials into the connected web and Android experience.',
-    ],
-  },
+  { slug:'farm-family-offline-entry-questions', title:'Rethinking Local Storage for Farm Family', date:'Draft — awaiting approval', isoDate:'', category:'Product Thinking', project:'Farm Family', projectSlug:'farm-family', articleSlug:'thinking-about-local-storage-synchronization-and-data-reliability', summary:'Questions to work through before choosing an offline-first record workflow: how should local data behave, when should it sync, and how will a person know what happened?', workedOn:['Frame the local storage decision around field entry and unreliable connectivity.','Consider what a family needs to see while a record is waiting to synchronize.'], learned:['Offline behavior affects product trust and the shape of the data model.'], challenges:['Define recovery, duplicate prevention, and conflict behavior before presenting a solution as settled.'], progress:'Draft topic; no implementation milestone is claimed.', nextSteps:['Test options against real Android and web workflows.'], status:'Draft — awaiting approval' },
+  { slug:'farm-family-sync-failure', title:'What Should Happen When Farm Family Sync Fails?', date:'Draft — awaiting approval', isoDate:'', category:'Product Thinking', project:'Farm Family', projectSlug:'farm-family', articleSlug:'why-offline-first-thinking-matters-for-real-world-applications', summary:'A product question about making synchronization failures understandable and recoverable for families recording expenses, harvests, and sales.', workedOn:['Identify failure states a user may encounter after entering a record.','Explore clear status, retry, and recovery language.'], learned:['A silent failure can be more damaging than a visible delay.'], challenges:['Avoid implying a sync design is implemented until it is tested.'], progress:'Draft topic for investigation.', nextSteps:['Map failure scenarios and recovery options.'], status:'Draft — awaiting approval' },
+  { slug:'simplifying-farm-family', title:'Reducing Complexity for Real Farming Families', date:'Draft — awaiting approval', isoDate:'', category:'Product Thinking', project:'Farm Family', projectSlug:'farm-family', summary:'Explore how to keep agricultural record keeping approachable while retaining enough structure to make records useful.', workedOn:['Consider which details are essential at the moment of entry.','Separate everyday actions from less frequent management tasks.'], learned:['The right amount of structure depends on the task and context.'], challenges:['Validate assumptions with farming families rather than designing from a desk.'], progress:'Draft topic.', nextSteps:['Review flows against field conditions and user feedback.'], status:'Draft — awaiting approval' },
+  { slug:'creator-content-playbook-questions', title:'What Should an Instagram Content Playbook Look Like?', date:'Draft — awaiting approval', isoDate:'', category:'Content Strategy', project:'Fauzan Shah | Figuring Out', summary:'A working set of questions for shaping short-form content around useful ideas, clear structure, and topics worth a viewer’s attention.', workedOn:['Consider how an idea becomes a concise educational story.','Think about topic selection and value beyond view counts.'], learned:['A repeatable process can help without forcing every subject into one format.'], challenges:['Keep the playbook flexible and grounded in actual published work.'], progress:'Draft topic; no content performance is asserted.', nextSteps:['Build and revise a playbook through real publishing experiments.'], status:'Draft — awaiting approval' },
+  { slug:'question-everything-understand-game', title:'Question Everything and Understand the Game', date:'Draft — awaiting approval', isoDate:'', category:'Business & Strategy', project:'Independent', summary:'A reflection on examining systems, incentives, assumptions, and human behavior before deciding how to act.', workedOn:['Separate an observable system from assumptions about why it works.','Consider who benefits from different incentives.'], learned:['Questioning is useful when it leads to better investigation, not automatic cynicism.'], challenges:['Avoid treating a single framework as an explanation for every situation.'], progress:'Draft topic.', nextSteps:['Develop examples and clearly distinguish observation from interpretation.'], status:'Draft — awaiting approval' },
+  { slug:'48-laws-strategic-reading-reflection', title:'The 48 Laws of Power — Strategic Reading and Reflection', date:'Draft — awaiting approval', isoDate:'', category:'Books & Reflection', project:'Independent', summary:'A critical-reading outline for examining the ideas, limits, and assumptions in the book without presenting an unconfirmed reading experience.', workedOn:['Ask what ideas the book introduces.','Consider where advice about strategy and human behavior may have limits.'], learned:['A useful reflection can question a framework instead of accepting it wholesale.'], challenges:['Do not imply the book has been completed or claim personal outcomes.'], progress:'Draft topic only.', nextSteps:['Add reflections after reading and verification.'], status:'Draft — awaiting approval' },
 ];

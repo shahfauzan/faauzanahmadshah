@@ -100,8 +100,9 @@ const ringCircumference = 2 * Math.PI * 54;
             {brandStatistics.map((group, idx) => {
               const primaryMetric = group.metrics[0];
               const isLast = idx === brandStatistics.length - 1;
+              const href = group.brandKey === 'farm-family' ? '/projects/farm-family' : group.brandKey === 'creator' ? '/media' : '/about#building-globally';
               return (
-                <div class={isLast ? 'sm:pl-5' : idx === 0 ? 'sm:pr-5 sm:border-r sm:border-muted/30' : 'sm:px-5 sm:border-r sm:border-muted/30'}>
+                <a href={href} class={`block ${isLast ? 'sm:pl-5' : idx === 0 ? 'sm:pr-5 sm:border-r sm:border-muted/30' : 'sm:px-5 sm:border-r sm:border-muted/30'}`}>
                   <p class="text-orange-brand font-extrabold text-base sm:text-lg leading-snug">
                     {group.brandName}
                   </p>
@@ -115,7 +116,7 @@ const ringCircumference = 2 * Math.PI * 54;
                         ? 'Creator & Media Brand'
                         : 'Building from Nepal'}
                   </p>
-                </div>
+                </a>
               );
             })}
           </div>
@@ -192,27 +193,20 @@ const ringCircumference = 2 * Math.PI * 54;
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="portrait-spotlight w-full max-w-[420px] aspect-[3/4] rounded-t-[210px] rounded-b-[24px] bg-[#18232e]" data-spotlight>
+      <div class="lg:col-span-5 lg:order-2 flex justify-center lg:translate-y-5">
+        <div class="hero-portrait-stage">
+          <div class="hero-portrait-circle" aria-hidden="true"></div>
           <img
-            src="/images/faauzan-portrait.jpg"
+            src="/images/faauzan-portrait-cutout.png"
             alt="Faauzan Ahmad Shah — Founder, Software Developer and Digital Creator"
-            class="portrait-img portrait-base"
-            loading="lazy"
-            decoding="async"
-          />
-          <img
-            src="/images/faauzan-portrait.jpg"
-            alt=""
-            aria-hidden="true"
-            class="portrait-img portrait-clear absolute inset-0"
+            class="hero-portrait-img hero-portrait-base"
             loading="lazy"
             decoding="async"
           />
         </div>
       </div>
 
-      <div class="lg:col-span-7 space-y-5 text-muted text-base sm:text-lg leading-[1.8]">
+      <div class="lg:col-span-7 lg:order-1 space-y-5 text-muted text-base sm:text-lg leading-[1.8]">
         <p>
           I am <strong class="text-light">{siteConfig.fullName}</strong> — a founder, software developer, entrepreneur, and digital creator based in Nepal. I enjoy turning real-world problems into practical, maintainable digital products.
         </p>
@@ -301,12 +295,12 @@ const ringCircumference = 2 * Math.PI * 54;
 
     <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7 items-stretch">
       {projectsConfig.slice(0, 4).map((project) => (
-        <a
-          href={`/projects/${project.slug}`}
+        <article
           data-categories={project.categories.join(',')}
-          class="project-card group h-full rounded-[20px] overflow-hidden border border-white/[0.06] bg-white/[0.04] hover:border-orange-brand/50 flex flex-col"
+          class="project-card glass-card group h-full rounded-[20px] overflow-hidden flex flex-col"
         >
-          <div class="aspect-[16/9] bg-gradient-to-br from-white/[0.06] via-obsidian to-orange-brand/10 p-6 sm:p-7 flex flex-col justify-between">
+          {project.previewImage ? <div class="project-preview"><img src={project.previewImage} alt={`Screenshot of the live ${project.name} website`} loading="lazy" /></div> : project.previewUrl ? <div class="project-preview"><iframe src={project.previewUrl} title={`${project.name} live website preview`} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div> : <div class="aspect-[16/9] bg-black border-b border-white/10"></div>}
+          <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-obsidian/70 border border-white/10 text-orange-brand">
                 {project.status}
@@ -315,7 +309,7 @@ const ringCircumference = 2 * Math.PI * 54;
                 {project.accentLabel}
               </span>
             </div>
-            <div>
+            <div class="mt-4">
               {project.tagline && (
                 <p class="text-orange-brand font-bold text-xs uppercase tracking-wider mb-1.5">
                   {project.tagline}
@@ -326,15 +320,19 @@ const ringCircumference = 2 * Math.PI * 54;
               </p>
             </div>
           </div>
-          <div class="px-5 py-4 flex items-center justify-between gap-3 bg-white/[0.03] border-t border-white/[0.06]">
-            <span class="text-light font-bold text-base group-hover:text-orange-brand transition-colors">
-              {project.name}
-            </span>
-            <span class="text-muted text-sm shrink-0">
-              View Details →
-            </span>
+            <div class="flex items-center gap-3 mt-4">
+              {project.iconUrl ? <img src={project.iconUrl} alt={`${project.name} icon`} class="h-10 w-10 rounded-xl object-contain bg-black/40 p-1" loading="lazy" /> : <span aria-hidden="true" class="h-10 w-10 rounded-xl grid place-items-center border border-white/10 bg-white/[0.04] text-soft text-xs font-bold">{project.name.split(' ').map((word) => word[0]).slice(0,2).join('')}</span>}
+              <h3 class="text-light font-bold text-lg group-hover:text-orange-brand transition-colors">{project.name}</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <a href={`/projects/${project.slug}`} class="btn-outline px-3.5 py-2 text-xs">View Project →</a>
+              {project.websiteUrl && <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-3.5 py-2 text-xs">Visit Website ↗</a>}
+              {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-3.5 py-2 text-xs">GitHub ↗</a>}
+              {project.repositoryPending && <span class="btn-outline px-3.5 py-2 text-xs opacity-70">GitHub URL awaiting</span>}
+              {project.releasesUrl && <a href={project.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-3.5 py-2 text-xs">Releases ↗</a>}
+            </div>
           </div>
-        </a>
+        </article>
       ))}
     </div>
 
@@ -344,6 +342,12 @@ const ringCircumference = 2 * Math.PI * 54;
       </a>
     </div>
   </section>
+
+  <style>
+    .project-preview { aspect-ratio: 16 / 9; overflow: hidden; background: #080808; border-bottom: 1px solid #ffffff1a; }
+    .project-preview iframe { width: 100%; height: 100%; border: 0; pointer-events: none; background: #111; }
+    .project-preview img { width:100%; height:100%; object-fit:cover; object-position:top; }
+  </style>
 
   <!-- SECTION 5: CREATOR & MEDIA HUB (Fauzan Shah | Figuring Out) -->
   <section class="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 border-t border-white/[0.06]">

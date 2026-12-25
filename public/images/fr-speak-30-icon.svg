@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="FR Speak 30 Android launcher icon">
+  <path fill="#0F172A" d="M0 0h108v108H0z"/>
+  <path fill="#162238" d="M54 10a44 44 0 1 1-.01 0Z"/>
+  <path fill="none" stroke="#1E3A5F" stroke-width="1.5" d="M54 16a38 38 0 1 1-.01 0Z"/>
+  <path fill="#38BDF8" d="M31 64h6c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2h-6c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2Z"/>
+  <path fill="#60A5FA" d="M43 54h6c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2h-6c-1.1 0-2-.9-2-2V56c0-1.1.9-2 2-2Z"/>
+  <path fill="#F59E0B" d="M54 26c4.4 0 8 3.6 8 8v14c0 4.4-3.6 8-8 8s-8-3.6-8-8V34c0-4.4 3.6-8 8-8Z"/>
+  <path fill="#F8FAFC" d="M52 32h4v2h-4zm0 5h4v2h-4zm0 5h4v2h-4Z"/>
+  <path fill="#F59E0B" d="M57 62h6c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2h-6c-1.1 0-2-.9-2-2V64c0-1.1.9-2 2-2Z"/>
+  <path fill="#FBBF24" d="M69 44h6c1.1 0 2 .9 2 2v28c0 1.1-.9 2-2 2h-6c-1.1 0-2-.9-2-2V46c0-1.1.9-2 2-2Z"/>
+  <path fill="#E2E8F0" d="M29 79h48c.6 0 1 .4 1 1s-.4 1-1 1H29c-.6 0-1-.4-1-1s.4-1 1-1Z"/>
+</svg>

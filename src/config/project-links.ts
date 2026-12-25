@@ -1,46 +1,25 @@
-import { farmFamilySocialsConfig } from './farm-family-socials';
-
 export interface ProjectLinkSet {
-  /** Leave empty string until verified URL is confirmed. Empty links are hidden in UI. */
   websiteUrl: string;
   androidUrl: string;
   repositoryUrl: string;
   documentationUrl: string;
+  releasesUrl?: string;
 }
 
-/**
- * Centralized project external URLs.
- * Do NOT invent URLs. Update entries here once verified URLs are provided.
- */
+/** Verified destinations supplied by Faauzan. Empty means a destination is not yet available. */
 export const projectLinks: Record<string, ProjectLinkSet> = {
-  'fr-shah-digital-hub': {
-    websiteUrl: '',
-    androidUrl: '', // Future Android app planned using same backend
-    repositoryUrl: '',
-    documentationUrl: '',
-  },
-  'fr-language-atlas': {
-    websiteUrl: '',
-    androidUrl: '',
-    repositoryUrl: '',
-    documentationUrl: '',
-  },
   'farm-family': {
-    websiteUrl: farmFamilySocialsConfig.websiteUrl,
-    androidUrl: farmFamilySocialsConfig.androidAppUrl,
-    repositoryUrl: '',
-    documentationUrl: '',
+    websiteUrl: 'https://farm-family-website.farmfamily-app.workers.dev/', androidUrl: '', repositoryUrl: '', documentationUrl: '',
   },
-  'fr-shah-challenges': {
-    websiteUrl: '',
-    androidUrl: '',
-    repositoryUrl: '',
-    documentationUrl: '',
+  'fr-shah-digital-hub': {
+    websiteUrl: 'https://fauzan-shah-digital-hub.netlify.app/', androidUrl: '', repositoryUrl: '', documentationUrl: '',
   },
-  'ai-content-pipeline': {
-    websiteUrl: '',
-    androidUrl: '',
-    repositoryUrl: '',
-    documentationUrl: '',
+  'fr-language-atlas': { websiteUrl: '', androidUrl: '', repositoryUrl: '', documentationUrl: '' },
+  'fr-speak-30': {
+    websiteUrl: '', androidUrl: '', repositoryUrl: 'https://github.com/shahfauzan/FR-CHALLANGER-2', documentationUrl: '',
+    releasesUrl: 'https://github.com/shahfauzan/FR-CHALLANGER-2/releases',
+  },
+  'fr-shah-mediaflow': {
+    websiteUrl: '', androidUrl: '', repositoryUrl: 'https://github.com/shahfauzan/FR-SHAH-Media-Flow-', documentationUrl: '',
   },
 };

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CreatorBrandHero from '../components/CreatorBrandHero.astro';
+import PlaylistCard from '../components/PlaylistCard.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import YouTubeContentFeed from '../components/YouTubeContentFeed.astro';
 import AudienceAnalyticsPanel from '../components/AudienceAnalyticsPanel.astro';
@@ -14,25 +16,17 @@ const creatorYouTubeFeed = getInitialYouTubeFeedState({
   channelUrl: mediaBrand.youtubeChannelUrl,
   channelId: mediaBrand.youtubeChannelId,
 });
+const topics = ['Business','Money','Entrepreneurship','Psychology','Self-improvement','Books','Mental models','Technology','Personal development','Building in Public','Lessons from real projects'];
+// Supply the approved background video file here when it is provided.
+const creatorBackgroundVideo = '';
+const playlists: { title: string; description?: string; thumbnail?: string; videoCount?: number; url?: string }[] = [];
 ---
 
 <BaseLayout
   title="Media — Fauzan Shah | Figuring Out"
   description="Fauzan Shah | Figuring Out — Business, Money, Entrepreneurship & Learning. I’m figuring things out by learning, questioning, and sharing what I discover along the way."
 >
-  <header class="text-center max-w-2xl mx-auto mb-14">
-    <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-3">
-      Group 2 — Creator Brand
-    </p>
-    <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
-      {mediaBrand.name}
-    </h1>
-    <p class="mt-3 text-soft font-bold text-sm sm:text-base tracking-wide">
-      {mediaBrand.tagline}
-    </p>
-    <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed italic">
-      {mediaBrand.description}
-    </p>
+  <CreatorBrandHero name={mediaBrand.name} tagline={mediaBrand.tagline} description={mediaBrand.description} videoSrc={creatorBackgroundVideo}>
     <div class="mt-6 flex flex-wrap justify-center gap-2">
       {mediaBrand.contentIdentity.map((item) => (
         <span class="px-3 py-1 rounded-[6px] bg-white/[0.04] border border-white/[0.08] text-soft text-xs font-bold">
@@ -40,7 +34,7 @@ const creatorYouTubeFeed = getInitialYouTubeFeedState({
         </span>
       ))}
     </div>
-  </header>
+  </CreatorBrandHero>
 
   <!-- Dedicated YouTube Content Section (Latest Videos & Shorts) -->
   <div class="mb-12">
@@ -119,6 +113,19 @@ const creatorYouTubeFeed = getInitialYouTubeFeedState({
         </div>
       ))}
     </div>
+  </section>
+
+  <section class="glass-card rounded-[20px] p-6 sm:p-8 mb-12">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div><p class="text-orange-brand text-xs font-bold uppercase tracking-widest">YouTube Playlists</p><h2 class="text-light text-2xl font-bold mt-2">Explore by topic</h2><p class="text-muted text-sm mt-2">Playlist links and counts will appear when the actual playlist URLs are supplied.</p></div>
+      {playlists.length === 0 && <span class="text-xs px-3 py-1 rounded-md border border-white/10 text-muted">Awaiting playlist URLs</span>}
+    </div>
+    {playlists.length > 0 && <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">{playlists.map((playlist) => <PlaylistCard {...playlist} />)}</div>}
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-light font-bold text-2xl mb-4">Topics I’m exploring</h2>
+    <div class="flex flex-wrap gap-2">{topics.map((topic) => <span class="rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-soft">{topic}</span>)}</div>
   </section>
 
   <!-- Creator Audience & Reach Analytics Status -->

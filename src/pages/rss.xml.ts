@@ -8,7 +8,8 @@ export function GET(context: APIContext) {
     description:
       'Notes and insights on technology, entrepreneurship, business, product development, and learning.',
     site: context.site ?? 'https://fauzanshah.com',
-    items: notes.map((article) => ({
+    // Draft articles stay out of the public feed until they have an approved publication date.
+    items: notes.filter((article) => article.status !== 'Draft — awaiting approval' && article.isoDate).map((article) => ({
       title: article.title,
       pubDate: new Date(article.isoDate),
       description: article.description,

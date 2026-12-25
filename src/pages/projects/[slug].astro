@@ -37,6 +37,7 @@ interface Props {
 const { project } = Astro.props;
 
 const statusBadgeStyles: Record<ProjectStatus, string> = {
+  Completed: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   Live: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   'In Development': 'bg-orange-brand/15 text-orange-brand border-orange-brand/30',
   Testing: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
@@ -77,9 +78,10 @@ const hasExternalLinks = Boolean(
         </span>
       </div>
 
-      <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">
-        {project.name}
-      </h1>
+      <div class="flex items-center gap-4">
+        {project.iconUrl ? <img src={project.iconUrl} alt={`${project.name} icon`} class="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-contain bg-black/40 p-1.5" /> : <span aria-hidden="true" class="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl grid place-items-center border border-white/10 bg-white/[0.04] text-soft font-bold text-lg">{project.name.split(' ').map((word) => word[0]).slice(0,2).join('')}</span>}
+        <h1 class="text-light font-black text-4xl sm:text-5xl leading-tight">{project.name}</h1>
+      </div>
       {project.alternateName && (
         <p class="mt-2 text-subtle text-sm font-bold">
           Also recognized as: {project.alternateName}
@@ -93,6 +95,22 @@ const hasExternalLinks = Boolean(
       <p class="mt-4 text-muted text-lg leading-relaxed">
         {project.fullDescription}
       </p>
+
+      {project.previewImage ? (
+        <section class="mt-7" aria-label={`${project.name} website screenshot preview`}>
+          <figure class="project-detail-preview rounded-[18px] overflow-hidden border border-white/10 bg-black">
+            <img src={project.previewImage} alt={`Screenshot of the live ${project.name} website`} loading="lazy" class="h-full w-full object-cover object-top" />
+          </figure>
+          <p class="mt-2 text-xs text-subtle">Screenshot of the live website. Visit Website opens the current version.</p>
+        </section>
+      ) : project.previewUrl && (
+        <section class="mt-7" aria-label={`${project.name} live website preview`}>
+          <div class="project-detail-preview rounded-[18px] overflow-hidden border border-white/10 bg-black">
+            <iframe src={project.previewUrl} title={`${project.name} live website preview`} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <p class="mt-2 text-xs text-subtle">Live website preview. If the website blocks embedding, use Visit Website to open it directly.</p>
+        </section>
+      )}
 
       <!-- Platform Tags -->
       <div class="mt-5 flex flex-wrap gap-2">
@@ -118,6 +136,14 @@ const hasExternalLinks = Boolean(
         {project.repositoryUrl && (
           <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-6 py-2.5 text-sm">
             View Repository →
+          </a>
+        )}
+        {project.repositoryPending && (
+          <span class="btn-outline px-6 py-2.5 text-sm opacity-70" aria-label="GitHub Repository URL awaiting confirmation">GitHub Repository — URL Awaiting</span>
+        )}
+        {project.releasesUrl && (
+          <a href={project.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-6 py-2.5 text-sm">
+            Download APK / View Releases →
           </a>
         )}
         {project.documentationUrl && (
@@ -347,4 +373,10 @@ const hasExternalLinks = Boolean(
       });
     });
   </script>
+  <style>
+    .project-detail-preview { aspect-ratio: 16 / 9; }
+    .project-detail-preview iframe { width: 100%; height: 100%; border: 0; background: #111; }
+    .project-detail-preview img { display:block; }
+    @media (max-width: 640px) { .project-detail-preview { aspect-ratio: 4 / 3; } }
+  </style>
 </BaseLayout>
