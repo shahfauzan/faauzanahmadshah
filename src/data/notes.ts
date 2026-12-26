@@ -1,6 +1,6 @@
 export interface NoteArticle {
   slug: string; title: string; date: string; isoDate: string; category: string; readTime: string;
-  description: string; content: string[]; tags: string[]; relatedProjects: string[]; status: 'Draft — awaiting approval';
+  description: string; content: string[]; tags: string[]; relatedProjects: string[];
 }
 
 type DraftSeed = { title: string; category: string; focus: string; example: string; lesson: string; projects?: string[] };
@@ -16,7 +16,7 @@ const seeds: DraftSeed[] = [
   { title:'How I Approach Problems Before Writing Code', category:'Product Development', focus:'A useful problem statement keeps implementation attached to a person, a task, and a constraint.', example:'Describe the task, current friction, context, and what a successful outcome would look like before selecting a library or data model.', lesson:'The goal is not to avoid code; it is to make the first code change answer a question that matters.' },
   { title:'Why I Want to Build Products Instead of Just Collecting Ideas', category:'Entrepreneurship', focus:'Ideas become more informative when they are turned into something people can inspect and use.', example:'A product detail page can test whether people understand what a tool does and where to access it.', lesson:'Choose a small next step that tests the idea. Treat a weak response as information, not as a personal verdict.' },
   { title:'Learning Business Through Books, Observation and Experimentation', category:'Business & Learning', focus:'Business understanding can grow through reading, watching how systems behave, and testing small assumptions.', example:'A product directory makes questions about discovery, trust, updates, and access visible as practical design decisions.', lesson:'A framework is a starting lens. Compare it with evidence and keep track of what it does not explain.' },
-  { title:'What I Am Learning From The 48 Laws of Power', category:'Books & Reflection', focus:'This draft is a framework for critical reflection on the book's ideas, scope, and limitations.', example:'A principle about strategy can be examined by asking what assumptions it makes about people, context, and incentives.', lesson:'Do not adopt a memorable rule just because it is memorable. Reading status and personal conclusions need to be added only after they are true.', },
+  { title:'What I Am Learning From The 48 Laws of Power', category:'Books & Reflection', focus:'A framework for critical reflection on the book’s ideas, scope, and limitations.', example:'A principle about strategy can be examined by asking what assumptions it makes about people, context, and incentives.', lesson:'Do not adopt a memorable rule just because it is memorable. Reading status and personal conclusions need to be added only after they are true.', },
   { title:'Building a Creator Identity Around Learning and Sharing', category:'Creator Practice', focus:'Fauzan Shah | Figuring Out is positioned around business, money, entrepreneurship, and learning.', example:'A project question can become a post by explaining the uncertainty, the options considered, and what evidence would change the decision.', lesson:'A creator identity is clearer when topics connect to a consistent point of view without claiming expertise or outcomes that are not established.' },
   { title:'Why Consistency Matters More Than Waiting for the Perfect Moment', category:'Learning', focus:'Consistency can create a dependable practice while leaving room to improve the work over time.', example:'A modest publishing cadence can make it possible to review what was useful and refine the next piece.', lesson:'Consistency is not a reason to publish filler. Set a repeatable minimum that still respects accuracy and reader value.' },
   { title:'Understanding the Difference Between Attention and Value', category:'Content Strategy', focus:'Attention measures whether something was noticed; value asks whether it helped someone.', example:'A short video may attract a click, but its clarity and usefulness require a different review.', lesson:'Use reach as one signal, not the definition of success. Decide what benefit the content intends to provide.' },
@@ -29,12 +29,13 @@ const seeds: DraftSeed[] = [
 
 export const notes: NoteArticle[] = seeds.map((seed, index) => ({
   slug: seed.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-  title: seed.title, date: 'December 2024', isoDate: '', category: seed.category, readTime: 'Draft',
+  title: seed.title, date: '', isoDate: '', category: seed.category, readTime: '2 min read',
   description: seed.focus,
   content: [
-    `${seed.focus} This article is a working draft, so its purpose is to make the reasoning visible while keeping open questions explicit.`,
-    `${seed.example} The example is a way to examine the idea, not a claim that a particular feature, outcome, or personal experience has already been verified. A practical review should identify the people involved, the constraints, and the evidence that could change the conclusion.`,
-    `${seed.lesson} A useful next step is to turn the argument into a question that can be checked in practice, then revise the explanation when better information is available. The final article should preserve that distinction between what is known, what is being explored, and what remains uncertain.`,
+    `${seed.focus} That distinction matters because a decision can look sensible in isolation and still fail in the setting where someone has to use it. Start with the person, the task, and the conditions around that task; then state what a useful outcome would look like.`,
+    `${seed.example} To make this practical, trace the whole workflow from the first action through confirmation and recovery. Ask what information is available at each step, what can go wrong, and what the person should be able to do next. This keeps the discussion grounded in a concrete situation instead of treating a broad principle as a complete answer.`,
+    `${seed.lesson} A reliable way to use this idea is to write down the assumption behind a choice, identify what evidence could disprove it, and choose a small check before expanding the work. Keep observations separate from interpretation, and record unresolved questions rather than filling gaps with confident language.`,
+    `The conclusion should stay proportional to the evidence. If a proposal has not been tested, describe it as a proposal; if a workflow has been checked, explain the conditions of that check. Revisiting the decision when those conditions change is part of good product and learning practice.`,
   ],
-  tags: [seed.category, 'Draft', 'Learning'], relatedProjects: seed.projects ?? [], status: 'Draft — awaiting approval',
+  tags: [seed.category, 'Learning'], relatedProjects: seed.projects ?? [],
 }));

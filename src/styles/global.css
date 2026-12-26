@@ -365,6 +365,23 @@
   50% { opacity: 0; }
 }
 
+.initial-loader {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1.25rem; background: #111111;
+  opacity: 1; transition: opacity 240ms ease;
+}
+.initial-loader[hidden] { display: none; }
+.portfolio-first-load .initial-loader[hidden] { display: flex; }
+.initial-loader--leaving { opacity: 0; pointer-events: none; }
+.initial-loader__brand { color: #f5f5f5; font-family: 'K2D', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: .04em; }
+.initial-loader__line { width: 72px; height: 2px; overflow: hidden; background: rgba(255,255,255,.12); }
+.initial-loader__line::after { display: block; width: 38%; height: 100%; background: #fd6f00; content: ''; animation: loader-progress 900ms ease-in-out infinite alternate; }
+@keyframes loader-progress { from { transform: translateX(0); } to { transform: translateX(165%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .initial-loader, .initial-loader__line::after { animation: none; transition: none; }
+}
+
 /* Home social icons: gray by default, real brand color on hover */
 .social-gray-hover {
   background-color: rgba(255, 255, 255, 0.06);
@@ -378,6 +395,8 @@
   border-color: transparent;
   transform: translateY(-2px) scale(1.06);
 }
+
+.social-gray-hover .gmail-svg path { fill: #b8b8b8; }
 
 .social-instagram:hover {
   background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
@@ -664,24 +683,7 @@
   pointer-events: none;
 }
 
-.hero-spotlight-ring {
-  position: absolute;
-  left: var(--mx);
-  top: var(--my);
-  width: calc(var(--spot-size) * 2);
-  height: calc(var(--spot-size) * 2);
-  transform: translate(-50%, -50%);
-  border-radius: 9999px;
-  border: 1.5px solid rgba(253, 111, 0, 0.45);
-  box-shadow: 0 0 24px rgba(253, 111, 0, 0.16);
-  opacity: 0;
-  transition: opacity 140ms ease;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.hero-portrait-cutout-wrap.is-spotlight-active .hero-portrait-clear,
-.hero-portrait-cutout-wrap.is-spotlight-active .hero-spotlight-ring {
+.hero-portrait-cutout-wrap.is-spotlight-active .hero-portrait-clear {
   opacity: 1;
 }
 
@@ -747,7 +749,6 @@
     filter: none;
   }
   .hero-portrait-clear,
-  .hero-spotlight-ring,
   .portrait-clear {
     display: none;
   }

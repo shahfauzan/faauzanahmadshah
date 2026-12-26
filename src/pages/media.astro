@@ -26,7 +26,14 @@ const playlists: { title: string; description?: string; thumbnail?: string; vide
   title="Media — Faauzan Shah | Figuring Out"
   description="Faauzan Shah | Figuring Out — Business, Money, Entrepreneurship & Learning. I’m figuring things out by learning, questioning, and sharing what I discover along the way."
 >
-  <CreatorBrandHero name={mediaBrand.name} tagline={mediaBrand.tagline} description={mediaBrand.description} videoSrc={creatorBackgroundVideo}>
+  <CreatorBrandHero
+    name={mediaBrand.name}
+    tagline={mediaBrand.tagline}
+    description={mediaBrand.description}
+    videoSrc={creatorBackgroundVideo}
+    backgroundSrc="/images/faauzan-shah-banner-background.png"
+    logoSrc="/images/faauzan-shah-figuring-out-logo.png"
+  >
     <div class="mt-6 flex flex-wrap justify-center gap-2">
       {mediaBrand.contentIdentity.map((item) => (
         <span class="px-3 py-1 rounded-[6px] bg-white/[0.04] border border-white/[0.08] text-soft text-xs font-bold">

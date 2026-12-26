@@ -63,6 +63,13 @@ function isNavActive(href: string, path: string): boolean {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem('portfolio-initialized') !== 'true') {
+          document.documentElement.classList.add('portfolio-first-load');
+        }
+      } catch { /* Keep the page usable when storage is unavailable. */ }
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -91,6 +98,10 @@ function isNavActive(href: string, path: string): boolean {
     )}
   </head>
   <body class="bg-obsidian text-light">
+    <div id="initial-loader" class="initial-loader" hidden aria-hidden="true">
+      <span class="initial-loader__brand">Faauzan Shah</span>
+      <span class="initial-loader__line"></span>
+    </div>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-[8px] focus:bg-orange-brand focus:text-obsidian focus:font-bold"
@@ -223,6 +234,22 @@ function isNavActive(href: string, path: string): boolean {
     </footer>
 
     <script>
+      const loader = document.getElementById('initial-loader');
+      let loaderSeen = false;
+      try { loaderSeen = sessionStorage.getItem('portfolio-initialized') === 'true'; } catch { /* Storage may be disabled. */ }
+      if (loader && !loaderSeen) {
+        loader.hidden = false;
+        const finishLoading = () => {
+          try { sessionStorage.setItem('portfolio-initialized', 'true'); } catch { /* The page remains usable without storage. */ }
+          loader.hidden = false;
+          document.documentElement.classList.remove('portfolio-first-load');
+          loader.classList.add('initial-loader--leaving');
+          window.setTimeout(() => loader.remove(), 260);
+        };
+        if (document.readyState !== 'loading') finishLoading();
+        else document.addEventListener('DOMContentLoaded', finishLoading, { once: true });
+      }
+
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
       btn?.addEventListener('click', () => {

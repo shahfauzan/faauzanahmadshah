@@ -210,6 +210,7 @@ import {
       const bodyLines = [
         `Name: ${senderName}`,
         `Email: ${senderEmail}`,
+        `Reply-to email: ${senderEmail}`,
         phone ? `Phone: ${phone}` : '',
         `Inquiry Type: ${inquiryType}`,
         '',
@@ -221,15 +222,24 @@ import {
       const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      // Open default mail client with prefilled draft
-      window.location.href = mailtoUrl;
+      // Gmail mobile handoff uses the system mail handler. Desktop opens Gmail Web.
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      let handoffMessage = '';
+      if (isMobile) {
+        window.location.href = mailtoUrl;
+        handoffMessage = 'Your mail app should open with the message prepared. If it does not, use ';
+      } else {
+        const composeWindow = window.open(gmailUrl, '_blank');
+        if (composeWindow) composeWindow.opener = null;
+        handoffMessage = composeWindow
+          ? 'Gmail Web opened with a prepared draft. If it did not open, use '
+          : 'Your browser blocked the Gmail window. Use ';
+      }
 
       if (status) {
         status.className = 'text-sm text-orange-brand leading-relaxed';
         status.replaceChildren();
-        const text = document.createTextNode(
-          'Your email app should open with your message prefilled. Nothing is sent automatically — please review and send it from your email client, or '
-        );
+        const text = document.createTextNode(`${handoffMessage} `);
         const gmailLink = document.createElement('a');
         gmailLink.href = gmailUrl;
         gmailLink.target = '_blank';
@@ -237,7 +247,8 @@ import {
         gmailLink.className = 'underline font-bold hover:text-light';
         gmailLink.textContent = 'open in Gmail web';
         const period = document.createTextNode('.');
-        status.append(text, gmailLink, period);
+        const tail = document.createTextNode('. Nothing is sent automatically. Review the draft and press Send in Gmail or your mail app.');
+        status.append(text, gmailLink, tail);
       }
     });
   </script>

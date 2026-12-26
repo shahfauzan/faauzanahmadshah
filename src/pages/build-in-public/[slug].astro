@@ -23,7 +23,6 @@ const { entry } = Astro.props;
     </a>
 
     <header class="mt-6 pb-8 border-b border-white/[0.08]">
-      {entry.status && <p class="inline-flex mb-4 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300">{entry.status}</p>}
       <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-4">
         <span class="px-3 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand uppercase">
           {entry.project}
@@ -31,7 +30,7 @@ const { entry } = Astro.props;
         <span class="px-2.5 py-1 rounded-[6px] bg-white/[0.05] text-muted border border-white/[0.06]">
           {entry.category}
         </span>
-        <span class="text-subtle">{entry.date}</span>
+        {entry.date && <span class="text-subtle">{entry.date}</span>}
       </div>
       <h1 class="text-light font-black text-3xl sm:text-4xl leading-tight">
         {entry.title}
@@ -50,7 +49,7 @@ const { entry } = Astro.props;
       {entry.video && <video src={entry.video} controls preload="metadata" class="w-full rounded-[16px] border border-white/10" aria-label={`${entry.title} video`}></video>}
 
       <section>
-        <h2 class="text-orange-brand font-bold text-xl mb-3">What I Worked On</h2>
+        <h2 class="text-orange-brand font-bold text-xl mb-3">Questions and Decisions</h2>
         <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
           {entry.workedOn.map((item) => (
             <li>{item}</li>
@@ -59,7 +58,7 @@ const { entry } = Astro.props;
       </section>
 
       <section>
-        <h2 class="text-orange-brand font-bold text-xl mb-3">What I Learned</h2>
+        <h2 class="text-orange-brand font-bold text-xl mb-3">Product Implications</h2>
         <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
           {entry.learned.map((item) => (
             <li>{item}</li>
@@ -68,7 +67,7 @@ const { entry } = Astro.props;
       </section>
 
       <section>
-        <h2 class="text-orange-brand font-bold text-xl mb-3">Challenges</h2>
+        <h2 class="text-orange-brand font-bold text-xl mb-3">Open Questions</h2>
         <ul class="space-y-2 list-disc list-inside marker:text-orange-brand">
           {entry.challenges.map((item) => (
             <li>{item}</li>
@@ -77,7 +76,7 @@ const { entry } = Astro.props;
       </section>
 
       <section class="glass-card rounded-[16px] p-5">
-        <h2 class="text-light font-bold text-sm uppercase tracking-wider mb-1">Current Progress</h2>
+        <h2 class="text-light font-bold text-sm uppercase tracking-wider mb-1">Current Direction</h2>
         <p class="text-muted text-base">{entry.progress}</p>
       </section>
 
@@ -97,7 +96,7 @@ const { entry } = Astro.props;
           </a>
         </div>
       )}
-      {entry.articleSlug && <aside class="glass-card rounded-[16px] p-5"><p class="text-subtle text-xs uppercase tracking-wider font-bold">Related Note</p><a href={`/notes/${entry.articleSlug}`} class="text-light font-bold hover:text-orange-brand">Read the related draft →</a></aside>}
+      {entry.articleSlug && <aside class="glass-card rounded-[16px] p-5"><p class="text-subtle text-xs uppercase tracking-wider font-bold">Related Note</p><a href={`/notes/${entry.articleSlug}`} class="text-light font-bold hover:text-orange-brand">Read the related note →</a></aside>}
     </div>
   </article>
 </BaseLayout>

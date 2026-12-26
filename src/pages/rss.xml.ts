@@ -8,8 +8,8 @@ export function GET(context: APIContext) {
     description:
       'Notes and insights on technology, entrepreneurship, business, product development, and learning.',
     site: context.site ?? 'https://fauzanshah.com',
-    // Draft articles stay out of the public feed until they have an approved publication date.
-    items: notes.filter((article) => article.status !== 'Draft — awaiting approval' && article.isoDate).map((article) => ({
+    // Articles without a verified publication date are omitted from RSS, which requires dates.
+    items: notes.filter((article) => article.isoDate).map((article) => ({
       title: article.title,
       pubDate: new Date(article.isoDate),
       description: article.description,

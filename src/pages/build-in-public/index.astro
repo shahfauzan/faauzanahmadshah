@@ -5,7 +5,7 @@ import { journalEntries } from '../../data/journal';
 
 <BaseLayout
   title="Building in Public"
-  description="Product questions, research directions, and decisions I’m working through, prioritizing Farm Family."
+  description="Product notes on Farm Family and reflections on content and strategy, with research questions kept distinct from implemented work."
 >
   <header class="max-w-reading mx-auto text-center mb-14">
     <p class="text-orange-brand font-bold text-xs uppercase tracking-widest mb-3">
@@ -15,7 +15,7 @@ import { journalEntries } from '../../data/journal';
       Building in Public
     </h1>
     <p class="mt-4 text-muted text-base sm:text-lg leading-relaxed">
-      Questions, research directions, and decisions behind products such as Farm Family. These entries are drafts without publication dates until reviewed and approved.
+      Product notes and research directions behind projects such as Farm Family. Each entry distinguishes product decisions and questions from implementation that has not been verified.
     </p>
   </header>
 
@@ -34,7 +34,7 @@ import { journalEntries } from '../../data/journal';
               {entry.category}
             </span>
           </div>
-          <span class="text-subtle">{entry.date}</span>
+          {entry.date && <span class="text-subtle">{entry.date}</span>}
         </div>
         <h2 class="text-light font-bold text-2xl group-hover:text-orange-brand transition-colors">
           {entry.title}

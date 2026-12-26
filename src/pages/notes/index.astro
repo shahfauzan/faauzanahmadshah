@@ -23,11 +23,10 @@ import { notes } from '../../data/notes';
     {notes.map((article) => (
       <article class="glass-card rounded-[20px] p-7 transition-colors">
         <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-2.5">
-          <span class="px-2.5 py-1 rounded-[6px] bg-amber-500/10 text-amber-300 uppercase">Draft — awaiting approval</span>
           <span class="px-2.5 py-1 rounded-[6px] bg-orange-brand/10 text-orange-brand uppercase">
             {article.category}
           </span>
-          <span class="text-subtle">{article.date} • {article.readTime}</span>
+          <span class="text-subtle">{article.date && `${article.date} • `}{article.readTime}</span>
         </div>
         <h2 class="text-light font-bold text-2xl leading-snug">
           <a href={`/notes/${article.slug}`} class="hover:text-orange-brand transition-colors">
