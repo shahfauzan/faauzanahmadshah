@@ -335,10 +335,6 @@
   .project-card:hover, .project-card:focus-within, .focus-card:hover, .focus-card:focus-within { transform: none; }
 }
 
-.hero-glow {
-  background: radial-gradient(circle at 30% 40%, rgba(253, 111, 0, 0.14) 0%, rgba(253, 111, 0, 0.03) 40%, transparent 70%);
-}
-
 /* Hero Rotating Role Component — prevents layout jump */
 .role-rotator-wrapper {
   min-height: 2.6em;
@@ -566,6 +562,7 @@
   }
 }
 
+/* Portrait clipped to circle - upper body emerges, lower body contained */
 .hero-portrait-circle {
   position: absolute;
   bottom: 0;
@@ -574,9 +571,8 @@
   width: 300px;
   height: 300px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 68%, rgba(253, 111, 0, 0.08) 100%);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 68%, transparent 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 80px rgba(253, 111, 0, 0.09);
   pointer-events: none;
 }
 
@@ -590,8 +586,22 @@
 @media (min-width: 1280px) {
   .hero-portrait-circle {
     width: 430px;
-    height: 430px;
+    height: 380px;
   }
+}
+
+/* About section portrait spotlight */
+.portrait-spotlight {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  --mx: 50%;
+  --my: 30%;
+  --spot-size: 0px;
+}
+
+.portrait-spotlight:hover {
+  --spot-size: 84px;
 }
 
 /* Clip bottom smoothly to the circle radius while letting the upper body & head emerge unclipped above */
@@ -625,7 +635,7 @@
 .hero-portrait-cutout-wrap {
   --mx: 50%;
   --my: 40%;
-  --spot-size: 92px;
+  --spot-size: 0px;
 }
 
 .hero-portrait-img {
@@ -723,7 +733,6 @@
     filter: none;
   }
   .hero-portrait-clear,
-  .hero-spotlight-ring,
   .portrait-clear {
     display: none;
   }
