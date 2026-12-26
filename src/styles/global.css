@@ -241,7 +241,21 @@
 }
 
 .project-card {
+  position: relative;
+  isolation: isolate;
   transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 360ms ease, box-shadow 360ms ease, opacity 220ms ease;
+}
+
+/* Continuous border overlay ensures the yellow border never clips around preview images/iframes */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid transparent;
+  pointer-events: none;
+  z-index: 20;
+  transition: border-color 300ms ease, box-shadow 300ms ease;
 }
 
 .project-card:hover,
@@ -249,6 +263,11 @@
   transform: translateY(-4px) scale(1.01);
   border-color: rgba(226, 192, 68, 0.76);
   box-shadow: 0 10px 28px rgba(226, 192, 68, 0.08);
+}
+
+.project-card:hover::after,
+.project-card:focus-within::after {
+  border-color: rgba(226, 192, 68, 0.85);
 }
 
 /* Focus Area Cards: Neutral grey by default, orange + scale forward on hover */
@@ -374,7 +393,8 @@
 }
 
 .social-email:hover {
-  background-color: #EA4335;
+  background-color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .social-x:hover {
@@ -401,6 +421,125 @@
 
 .social-whatsapp:hover {
   background-color: #25D366;
+}
+
+/* Custom platform-inspired icon hover animations (motion-safe, zero layout shift) */
+.social-svg {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.gmail-svg .gmail-flap-center,
+.gmail-svg .gmail-flap-left,
+.gmail-svg .gmail-flap-right {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+/* Gmail: subtle envelope-opening motion */
+.social-icon-card:hover .gmail-svg,
+.social-icon-card:focus-visible .gmail-svg,
+.social-link-gmail:hover .gmail-svg,
+.social-link-gmail:focus-visible .gmail-svg {
+  transform: translateY(-1px) scale(1.06);
+}
+.social-icon-card:hover .gmail-svg .gmail-flap-center,
+.social-icon-card:focus-visible .gmail-svg .gmail-flap-center,
+.social-link-gmail:hover .gmail-svg .gmail-flap-center,
+.social-link-gmail:focus-visible .gmail-svg .gmail-flap-center {
+  transform: scaleY(0.84) translateY(-1.5px);
+}
+
+/* Telegram: kite/paper-plane flight-inspired motion */
+@keyframes telegram-flight {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  45% { transform: translate(3px, -3px) rotate(-10deg) scale(1.06); }
+  100% { transform: translate(2px, -2px) rotate(-6deg) scale(1.05); }
+}
+.social-icon-card:hover .social-svg-telegram,
+.social-icon-card:focus-visible .social-svg-telegram {
+  animation: telegram-flight 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* TikTok: subtle musical-note bounce/wiggle with dual-tone glow */
+@keyframes tiktok-beat {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-10deg) scale(1.08); }
+  60% { transform: rotate(8deg) scale(1.08); }
+}
+.social-icon-card:hover .social-svg-tiktok,
+.social-icon-card:focus-visible .social-svg-tiktok {
+  animation: tiktok-beat 480ms ease-in-out;
+  filter: drop-shadow(-1.5px 0 0 #00F2EA) drop-shadow(1.5px 0 0 #FF0050);
+}
+
+/* Instagram: subtle camera lens zoom & gradient-inspired lift */
+.social-svg-instagram .ig-lens {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.social-icon-card:hover .social-svg-instagram,
+.social-icon-card:focus-visible .social-svg-instagram {
+  transform: scale(1.1) rotate(-4deg);
+}
+.social-icon-card:hover .social-svg-instagram .ig-lens,
+.social-icon-card:focus-visible .social-svg-instagram .ig-lens {
+  transform: scale(1.16);
+}
+
+/* WhatsApp: subtle ring/bounce communication motion */
+@keyframes whatsapp-ring {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(-2px) rotate(-12deg); }
+  45% { transform: translateY(-2px) rotate(12deg); }
+  70% { transform: translateY(-1px) rotate(-6deg); }
+}
+.social-icon-card:hover .social-svg-whatsapp,
+.social-icon-card:focus-visible .social-svg-whatsapp {
+  animation: whatsapp-ring 520ms ease-in-out;
+}
+
+/* Facebook: restrained pop/reveal */
+.social-icon-card:hover .social-svg-facebook,
+.social-icon-card:focus-visible .social-svg-facebook {
+  transform: scale(1.14) translateY(-1px);
+}
+
+/* YouTube: subtle play pulse */
+.social-icon-card:hover .social-svg-youtube,
+.social-icon-card:focus-visible .social-svg-youtube {
+  transform: scale(1.12);
+}
+
+/* GitHub: crisp lift + gentle tilt */
+.social-icon-card:hover .social-svg-github,
+.social-icon-card:focus-visible .social-svg-github {
+  transform: translateY(-2px) rotate(6deg) scale(1.08);
+}
+
+/* X: crisp tilt + scale */
+.social-icon-card:hover .social-svg-x,
+.social-icon-card:focus-visible .social-svg-x {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+/* Contact card border tint on hover */
+.social-card-instagram:hover { border-color: rgba(220, 39, 67, 0.65); }
+.social-card-facebook:hover { border-color: rgba(24, 119, 242, 0.65); }
+.social-card-tiktok:hover { border-color: rgba(0, 242, 234, 0.55); }
+.social-card-whatsapp:hover { border-color: rgba(37, 211, 102, 0.65); }
+.social-card-telegram:hover { border-color: rgba(38, 165, 228, 0.65); }
+.social-card-youtube:hover { border-color: rgba(255, 0, 0, 0.6); }
+.social-card-email:hover { border-color: rgba(234, 67, 53, 0.65); }
+.social-card-github:hover { border-color: rgba(255, 255, 255, 0.45); }
+.social-card-x:hover { border-color: rgba(255, 255, 255, 0.45); }
+
+/* Skill ring arc smooth transition */
+.skill-ring-arc {
+  transition: stroke-dashoffset 950ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Layered Cutout Portrait Composition (emerging above circular backdrop) */
@@ -456,20 +595,36 @@
 }
 
 /* Clip bottom smoothly to the circle radius while letting the upper body & head emerge unclipped above */
-.hero-portrait-cutout-wrap {
+.hero-portrait-cutout-wrap,
+.about-portrait-cutout-wrap {
   position: relative;
   z-index: 2;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-bottom-left-radius: 215px;
-  border-bottom-right-radius: 215px;
-  --mx: 50%;
-  --my: 40%;
-  --spot-size: 0px;
+  border-bottom-left-radius: 150px;
+  border-bottom-right-radius: 150px;
 }
 
-.hero-portrait-cutout-wrap:hover {
+@media (min-width: 640px) {
+  .hero-portrait-cutout-wrap,
+  .about-portrait-cutout-wrap {
+    border-bottom-left-radius: 190px;
+    border-bottom-right-radius: 190px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-portrait-cutout-wrap,
+  .about-portrait-cutout-wrap {
+    border-bottom-left-radius: 215px;
+    border-bottom-right-radius: 215px;
+  }
+}
+
+.hero-portrait-cutout-wrap {
+  --mx: 50%;
+  --my: 40%;
   --spot-size: 92px;
 }
 
@@ -492,14 +647,31 @@
 }
 
 .hero-portrait-clear {
-  -webkit-mask-image: radial-gradient(circle var(--spot-size) at var(--mx) var(--my), #000 0%, #000 68%, transparent 100%);
-  mask-image: radial-gradient(circle var(--spot-size) at var(--mx) var(--my), #000 0%, #000 68%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle var(--spot-size) at var(--mx) var(--my), #000 0%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(circle var(--spot-size) at var(--mx) var(--my), #000 0%, #000 72%, transparent 100%);
   opacity: 0;
-  transition: opacity 180ms ease;
+  transition: opacity 140ms ease;
   pointer-events: none;
 }
 
-.hero-portrait-cutout-wrap:hover .hero-portrait-clear {
+.hero-spotlight-ring {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: calc(var(--spot-size) * 2);
+  height: calc(var(--spot-size) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1.5px solid rgba(253, 111, 0, 0.45);
+  box-shadow: 0 0 24px rgba(253, 111, 0, 0.16);
+  opacity: 0;
+  transition: opacity 140ms ease;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-portrait-cutout-wrap.is-spotlight-active .hero-portrait-clear,
+.hero-portrait-cutout-wrap.is-spotlight-active .hero-spotlight-ring {
   opacity: 1;
 }
 
@@ -545,12 +717,13 @@
   opacity: 1;
 }
 
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
   .hero-portrait-base,
   .portrait-base {
     filter: none;
   }
   .hero-portrait-clear,
+  .hero-spotlight-ring,
   .portrait-clear {
     display: none;
   }
@@ -565,6 +738,7 @@
     filter: none;
   }
   .hero-portrait-clear,
+  .hero-spotlight-ring,
   .portrait-clear {
     display: none;
   }
@@ -572,6 +746,13 @@
     animation: none;
     opacity: 0;
   }
+  .skill-ring-arc,
+  .social-svg,
+  .gmail-svg .gmail-flap-center,
+  .gmail-svg .gmail-flap-left,
+  .gmail-svg .gmail-flap-right,
+  .social-svg-instagram .ig-lens,
+  .project-card::after,
   .nav-link::after,
   .mobile-nav-link::after,
   .focus-card,
@@ -580,6 +761,14 @@
   .btn-outline,
   .project-card,
   .project-tab-inactive {
-    transition: none;
+    transition: none !important;
+    animation: none !important;
+  }
+  .social-icon-card:hover .social-svg,
+  .social-icon-card:focus-visible .social-svg,
+  .social-link-gmail:hover .gmail-svg,
+  .social-link-gmail:focus-visible .gmail-svg {
+    animation: none !important;
+    transform: none !important;
   }
 }

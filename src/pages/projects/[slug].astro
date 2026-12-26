@@ -57,7 +57,7 @@ const relatedItems = project.relatedProjects
   .filter((p): p is ProjectConfigItem => Boolean(p));
 
 const hasExternalLinks = Boolean(
-  project.websiteUrl || project.androidUrl || project.repositoryUrl || project.documentationUrl
+  project.websiteUrl || project.androidUrl || project.repositoryUrl || project.documentationUrl || project.downloadUrl || project.releasesUrl
 );
 ---
 
@@ -133,13 +133,15 @@ const hasExternalLinks = Boolean(
             Android App →
           </a>
         )}
+        {project.downloadUrl && (
+          <a href={project.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label={`Download ${project.name} from FR SHAH Digital Hub — opens in a new tab`} class="btn-orange px-6 py-2.5 text-sm">
+            Download App (Digital Hub) ↗
+          </a>
+        )}
         {project.repositoryUrl && (
           <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-6 py-2.5 text-sm">
             View Repository →
           </a>
-        )}
-        {project.repositoryPending && (
-          <span class="btn-outline px-6 py-2.5 text-sm opacity-70" aria-label="GitHub Repository URL awaiting confirmation">GitHub Repository — URL Awaiting</span>
         )}
         {project.releasesUrl && (
           <a href={project.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-6 py-2.5 text-sm">
@@ -309,7 +311,7 @@ const hasExternalLinks = Boolean(
             channelHandle="@farmfamilyapp"
             feed={farmFamilyYouTubeFeed}
             heading="Farm Family YouTube Channel"
-            description="Product updates and content exclusively from @farmfamilyapp — kept separate from the Fauzan Shah | Figuring Out creator channel."
+            description="Product updates and content exclusively from @farmfamilyapp — kept separate from the Faauzan Shah | Figuring Out creator channel."
           />
 
           {farmFamilyStats && (

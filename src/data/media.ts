@@ -7,7 +7,7 @@ export interface MediaContentPillar {
 }
 
 /**
- * Creator Brand metadata strictly for Group 2: Fauzan Shah | Figuring Out.
+ * Creator Brand metadata strictly for Group 2: Faauzan Shah | Figuring Out.
  * Never mix Farm Family product content or personal social links here.
  */
 export const mediaBrand = {

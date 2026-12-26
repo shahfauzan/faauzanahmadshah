@@ -92,7 +92,7 @@ export const brandStatistics: BrandStatisticsGroup[] = [
   },
   {
     brandKey: 'creator',
-    brandName: 'Fauzan Shah | Figuring Out',
+    brandName: 'Faauzan Shah | Figuring Out',
     summary: 'Creator & media brand — official audience & reach status',
     metrics: [
       {

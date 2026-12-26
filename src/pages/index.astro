@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import { siteConfig } from '../config/site';
 import { projectsConfig, projectFilterCategories } from '../config/projects';
+import { skillProgressItems } from '../config/skills';
+import { PERSONAL_EMAIL } from '../config/personal-socials';
 import { brandStatistics } from '../config/brand-statistics';
 import { journalEntries } from '../data/journal';
 import { mediaBrand, creatorContentPillars } from '../data/media';
@@ -30,7 +32,7 @@ const focusAreas = [
   },
   {
     title: 'Digital Media & Content Creation',
-    desc: 'Sharing ideas and lessons on business, technology, psychology, and learning via Fauzan Shah | Figuring Out.',
+    desc: 'Sharing ideas and lessons on business, technology, psychology, and learning via Faauzan Shah | Figuring Out.',
   },
   {
     title: 'SEO & Digital Growth',
@@ -42,16 +44,9 @@ const focusAreas = [
   },
 ];
 
-const focusRings = [
-  { label: 'Product Building', tag: 'Core', percent: 90 },
-  { label: 'Web & Full-Stack', tag: 'Dev', percent: 85 },
-  { label: 'Mobile / Android', tag: 'Build', percent: 75 },
-  { label: 'AI Automation', tag: 'Flow', percent: 80 },
-  { label: 'Content & Media', tag: 'Create', percent: 85 },
-];
-
 const latestJournal = journalEntries.slice(0, 3);
-const ringCircumference = 2 * Math.PI * 54;
+const ringRadius = 54;
+const ringCircumference = 2 * Math.PI * ringRadius;
 ---
 
 <BaseLayout includePersonSchema={true} fullWidth={true}>
@@ -142,6 +137,7 @@ const ringCircumference = 2 * Math.PI * 54;
                 loading="eager"
                 decoding="async"
               />
+              <span class="hero-spotlight-ring" aria-hidden="true"></span>
             </div>
           </div>
         </div>
@@ -194,15 +190,17 @@ const ringCircumference = 2 * Math.PI * 54;
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-5 lg:order-2 flex justify-center lg:translate-y-5">
-        <div class="hero-portrait-stage">
+        <div class="hero-portrait-stage about-portrait-stage">
           <div class="hero-portrait-circle" aria-hidden="true"></div>
-          <img
-            src="/images/faauzan-portrait-cutout.png"
-            alt="Faauzan Ahmad Shah — Founder, Software Developer and Digital Creator"
-            class="hero-portrait-img hero-portrait-base"
-            loading="lazy"
-            decoding="async"
-          />
+          <div class="about-portrait-cutout-wrap">
+            <img
+              src="/images/faauzan-portrait-cutout.png"
+              alt="Faauzan Ahmad Shah — Founder, Software Developer and Digital Creator"
+              class="hero-portrait-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
 
@@ -224,41 +222,59 @@ const ringCircumference = 2 * Math.PI * 54;
       </div>
     </div>
 
-    <!-- Circular Focus Rings (Figma Frame 587:782) -->
-    <div class="mt-20 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
-      {focusRings.map((ring) => {
-        const dashOffset = ringCircumference * (1 - ring.percent / 100);
+    <!-- Circular Focus & Skill Progress Cards (configured in src/config/skills.ts) -->
+    <div class="mt-20 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6 text-center" id="skill-progress-grid">
+      {skillProgressItems.map((item) => {
+        const hasPercent = typeof item.percent === 'number' && Number.isFinite(item.percent);
+        const clamped = hasPercent ? Math.max(0, Math.min(100, item.percent as number)) : 0;
+        const targetOffset = ringCircumference * (1 - clamped / 100);
         return (
-          <div class="flex flex-col items-center">
+          <div
+            class="skill-progress-card glass-card rounded-[20px] p-5 sm:p-6 flex flex-col items-center justify-between transition-colors"
+            data-skill-ring
+            data-target-offset={targetOffset}
+            data-circumference={ringCircumference}
+          >
             <div class="relative w-[124px] h-[124px] flex items-center justify-center">
               <svg class="w-full h-full -rotate-90" viewBox="0 0 124 124" aria-hidden="true">
                 <circle
                   cx="62"
                   cy="62"
-                  r="54"
+                  r={ringRadius}
                   fill="none"
                   stroke="rgba(255,255,255,0.08)"
                   stroke-width="9"
                 />
                 <circle
+                  class="skill-ring-arc"
                   cx="62"
                   cy="62"
-                  r="54"
+                  r={ringRadius}
                   fill="none"
                   stroke="#FD6F00"
                   stroke-width="9"
                   stroke-linecap="round"
                   stroke-dasharray={ringCircumference}
-                  stroke-dashoffset={dashOffset}
+                  stroke-dashoffset={targetOffset}
                 />
               </svg>
-              <span class="absolute text-light font-bold text-sm tracking-wide uppercase">
-                {ring.tag}
-              </span>
+              <div class="absolute inset-0 flex flex-col items-center justify-center leading-tight">
+                <span class="text-light font-black text-2xl tabular-nums">
+                  {hasPercent ? `${clamped}%` : '—'}
+                </span>
+                <span class="text-subtle text-[10px] font-bold uppercase tracking-widest mt-0.5">
+                  {item.tag}
+                </span>
+              </div>
             </div>
-            <p class="mt-4 text-orange-brand font-bold text-base sm:text-lg">
-              {ring.label}
+            <p class="mt-4 text-orange-brand font-bold text-sm sm:text-base leading-snug">
+              {item.label}
             </p>
+            {!item.confirmed && (
+              <span class="mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-subtle/80">
+                Draft value
+              </span>
+            )}
           </div>
         );
       })}
@@ -293,43 +309,121 @@ const ringCircumference = 2 * Math.PI * 54;
       ))}
     </div>
 
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7 items-stretch">
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
       {projectsConfig.slice(0, 4).map((project) => (
         <article
           data-categories={project.categories.join(',')}
           class="project-card glass-card group h-full rounded-[20px] overflow-hidden flex flex-col"
         >
-          {project.previewImage ? <div class="project-preview"><img src={project.previewImage} alt={`Screenshot of the live ${project.name} website`} loading="lazy" /></div> : project.previewUrl ? <div class="project-preview"><iframe src={project.previewUrl} title={`${project.name} live website preview`} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div> : <div class="aspect-[16/9] bg-black border-b border-white/10"></div>}
-          <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-obsidian/70 border border-white/10 text-orange-brand">
-                {project.status}
-              </span>
-              <span class="text-xs font-bold uppercase tracking-wider text-subtle">
-                {project.accentLabel}
-              </span>
-            </div>
-            <div class="mt-4">
-              {project.tagline && (
-                <p class="text-orange-brand font-bold text-xs uppercase tracking-wider mb-1.5">
-                  {project.tagline}
-                </p>
+          {project.previewImage ? (
+            <div class="project-preview">
+              <img src={project.previewImage} alt={`Screenshot of the live ${project.name} website`} loading="lazy" />
+              {project.websiteUrl && (
+                <a
+                  href={project.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-preview-overlay"
+                  aria-label={`Open ${project.name} website in a new tab`}
+                >
+                  <span class="project-preview-overlay__label">Open Website ↗</span>
+                </a>
               )}
-              <p class="text-soft text-sm sm:text-base leading-relaxed line-clamp-3">
-                {project.shortDescription}
-              </p>
             </div>
-          </div>
-            <div class="flex items-center gap-3 mt-4">
-              {project.iconUrl ? <img src={project.iconUrl} alt={`${project.name} icon`} class="h-10 w-10 rounded-xl object-contain bg-black/40 p-1" loading="lazy" /> : <span aria-hidden="true" class="h-10 w-10 rounded-xl grid place-items-center border border-white/10 bg-white/[0.04] text-soft text-xs font-bold">{project.name.split(' ').map((word) => word[0]).slice(0,2).join('')}</span>}
-              <h3 class="text-light font-bold text-lg group-hover:text-orange-brand transition-colors">{project.name}</h3>
+          ) : project.previewUrl ? (
+            <div class="project-preview">
+              <iframe src={project.previewUrl} title={`${project.name} live website preview`} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+              {project.websiteUrl && (
+                <a
+                  href={project.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-preview-overlay"
+                  aria-label={`Open ${project.name} website in a new tab`}
+                >
+                  <span class="project-preview-overlay__label">Open Website ↗</span>
+                </a>
+              )}
             </div>
-            <div class="flex flex-wrap gap-2 mt-4">
-              <a href={`/projects/${project.slug}`} class="btn-outline px-3.5 py-2 text-xs">View Project →</a>
-              {project.websiteUrl && <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-3.5 py-2 text-xs">Visit Website ↗</a>}
-              {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-3.5 py-2 text-xs">GitHub ↗</a>}
-              {project.repositoryPending && <span class="btn-outline px-3.5 py-2 text-xs opacity-70">GitHub URL awaiting</span>}
-              {project.releasesUrl && <a href={project.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-3.5 py-2 text-xs">Releases ↗</a>}
+          ) : (
+            <div class="project-preview project-preview--placeholder flex items-center justify-center px-6 text-center">
+              <div class="flex flex-col items-center gap-3">
+                {project.iconUrl ? (
+                  <img src={project.iconUrl} alt="" aria-hidden="true" class="h-14 w-14 rounded-2xl object-contain bg-black/40 p-2 border border-white/10" loading="lazy" />
+                ) : (
+                  <span aria-hidden="true" class="h-14 w-14 rounded-2xl grid place-items-center border border-white/10 bg-white/[0.04] text-soft text-base font-bold">
+                    {project.name.split(' ').map((word) => word[0]).slice(0, 2).join('')}
+                  </span>
+                )}
+                <span class="text-subtle text-xs font-bold uppercase tracking-widest">{project.category}</span>
+              </div>
+            </div>
+          )}
+
+          <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[6px] bg-obsidian/70 border border-white/10 text-orange-brand">
+                  {project.status}
+                </span>
+                <span class="text-xs font-bold uppercase tracking-wider text-subtle">
+                  {project.accentLabel}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-3.5 mt-4">
+                {project.iconUrl ? (
+                  <img src={project.iconUrl} alt={`${project.name} icon`} class="h-10 w-10 rounded-xl object-contain bg-black/40 p-1 border border-white/10 shrink-0" loading="lazy" />
+                ) : (
+                  <span aria-hidden="true" class="h-10 w-10 rounded-xl grid place-items-center border border-white/10 bg-white/[0.04] text-soft text-xs font-bold shrink-0">
+                    {project.name.split(' ').map((word) => word[0]).slice(0, 2).join('')}
+                  </span>
+                )}
+                <h3 class="text-light font-bold text-lg sm:text-xl group-hover:text-orange-brand transition-colors leading-snug">
+                  {project.name}
+                </h3>
+              </div>
+
+              <div class="mt-3.5">
+                {project.tagline && (
+                  <p class="text-orange-brand font-bold text-xs uppercase tracking-wider mb-1.5">
+                    {project.tagline}
+                  </p>
+                )}
+                <p class="text-soft text-sm sm:text-base leading-relaxed line-clamp-3">
+                  {project.shortDescription}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.06] flex flex-wrap items-center gap-2.5">
+              <a href={`/projects/${project.slug}`} class="btn-outline px-4 py-2 text-xs">View Project →</a>
+              {project.websiteUrl && (
+                <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-4 py-2 text-xs">
+                  Visit Website ↗
+                </a>
+              )}
+              {project.repositoryUrl && (
+                <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-4 py-2 text-xs">
+                  GitHub ↗
+                </a>
+              )}
+              {project.downloadUrl && (
+                <a
+                  href={project.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Download ${project.name} from FR SHAH Digital Hub — opens in a new tab`}
+                  class="btn-outline px-4 py-2 text-xs"
+                >
+                  Download App ↗
+                </a>
+              )}
+              {project.releasesUrl && (
+                <a href={project.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-4 py-2 text-xs">
+                  Releases ↗
+                </a>
+              )}
             </div>
           </div>
         </article>
@@ -344,12 +438,26 @@ const ringCircumference = 2 * Math.PI * 54;
   </section>
 
   <style>
-    .project-preview { aspect-ratio: 16 / 9; overflow: hidden; background: #080808; border-bottom: 1px solid #ffffff1a; }
+    .project-preview { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #080808; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .project-preview--placeholder { background: radial-gradient(circle at 50% 35%, rgba(253, 111, 0, 0.08), rgba(8, 8, 8, 0.96) 72%); }
     .project-preview iframe { width: 100%; height: 100%; border: 0; pointer-events: none; background: #111; }
-    .project-preview img { width:100%; height:100%; object-fit:cover; object-position:top; }
+    .project-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .project-preview-overlay { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(0, 0, 0, 0); transition: background-color 260ms ease, backdrop-filter 260ms ease; }
+    .project-preview-overlay__label { padding: 0.55rem 1.15rem; border-radius: 9999px; background: rgba(18, 18, 18, 0.84); border: 1px solid rgba(255, 255, 255, 0.22); color: #fff; font-weight: 700; font-size: 0.85rem; opacity: 0; transform: translateY(6px); transition: opacity 260ms ease, transform 260ms ease; }
+    .project-preview:hover .project-preview-overlay,
+    .project-preview-overlay:focus-visible { background: rgba(0, 0, 0, 0.52); backdrop-filter: blur(2px); }
+    .project-preview:hover .project-preview-overlay__label,
+    .project-preview-overlay:focus-visible .project-preview-overlay__label { opacity: 1; transform: translateY(0); }
+    @media (hover: none) {
+      .project-preview-overlay { background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 60%); }
+      .project-preview-overlay__label { opacity: 1; transform: translateY(0); font-size: 0.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-preview-overlay, .project-preview-overlay__label { transition: none; }
+    }
   </style>
 
-  <!-- SECTION 5: CREATOR & MEDIA HUB (Fauzan Shah | Figuring Out) -->
+  <!-- SECTION 5: CREATOR & MEDIA HUB (Faauzan Shah | Figuring Out) -->
   <section class="mx-auto max-w-site px-5 sm:px-8 py-16 sm:py-20 border-t border-white/[0.06]">
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
       <div>
@@ -447,7 +555,7 @@ const ringCircumference = 2 * Math.PI * 54;
       </p>
     </div>
 
-    <form id="home-contact-form" class="space-y-6" novalidate>
+    <form id="home-contact-form" data-recipient-email={PERSONAL_EMAIL} class="space-y-6" novalidate>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <input
           type="text"
@@ -597,50 +705,126 @@ const ringCircumference = 2 * Math.PI * 54;
       });
     });
 
-    // Contact form client-side validation only (Phase 2 handles live delivery)
+    // Contact form: validate, build prefilled mailto URL, and open default email client
     const form = document.getElementById('home-contact-form') as HTMLFormElement | null;
     const status = document.getElementById('home-form-status');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
-        if (status) status.textContent = 'Please complete the required fields with a valid email.';
+        if (status) {
+          status.className = 'text-sm text-red-400';
+          status.textContent = 'Please complete the required fields with a valid email.';
+        }
         return;
       }
+
+      const data = new FormData(form);
+      const recipientEmail = form.dataset.recipientEmail || 'faauzanahmadshah@gmail.com';
+      const senderName = String(data.get('name') || '').trim();
+      const senderEmail = String(data.get('email') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const interest = String(data.get('interest') || 'General Inquiry').trim();
+      const timeline = String(data.get('timeline') || '').trim();
+      const details = String(data.get('details') || '').trim();
+
+      const subject = `[Portfolio] ${interest} — from ${senderName}`;
+      const bodyLines = [
+        `Name: ${senderName}`,
+        `Email: ${senderEmail}`,
+        phone ? `Phone: ${phone}` : '',
+        `Inquiry Type: ${interest}`,
+        timeline ? `Timeline: ${timeline}` : '',
+        '',
+        'Details:',
+        details,
+      ].filter((line, idx, arr) => line !== '' || arr[idx - 1] !== '');
+      const body = bodyLines.join('\n');
+
+      const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      window.location.href = mailtoUrl;
+
       if (status) {
-        status.textContent =
-          'Input validated (frontend preview only — live submission will be connected in Phase 2). You can also email faauzanahmadshah@gmail.com.';
+        status.className = 'text-sm text-orange-brand leading-relaxed';
+        status.replaceChildren();
+        const text = document.createTextNode(
+          'Your email app should open with this message prefilled. Nothing is sent automatically — please review and send it from your mail app, or '
+        );
+        const gmailLink = document.createElement('a');
+        gmailLink.href = gmailUrl;
+        gmailLink.target = '_blank';
+        gmailLink.rel = 'noopener noreferrer';
+        gmailLink.className = 'underline font-bold hover:text-light';
+        gmailLink.textContent = 'open in Gmail web';
+        const period = document.createTextNode('.');
+        status.append(text, gmailLink, period);
       }
-      form.reset();
     });
 
-    // Smooth, zero-offset cursor spotlight tracking using rAF (disabled on touch/reduced-motion)
+    // Zero-offset cursor spotlight tracking (hardware-centered, disabled on touch/reduced-motion)
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (canHover && !reduceMotion) {
       document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((el) => {
-        let rafId: number | null = null;
-        let lastX = 0;
-        let lastY = 0;
+        const updatePosition = (e: PointerEvent) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          el.style.setProperty('--mx', `${x}px`);
+          el.style.setProperty('--my', `${y}px`);
+        };
 
         el.addEventListener(
-          'pointermove',
+          'pointerenter',
           (e) => {
-            lastX = e.clientX;
-            lastY = e.clientY;
-            if (rafId !== null) return;
-            rafId = window.requestAnimationFrame(() => {
-              const rect = el.getBoundingClientRect();
-              const x = lastX - rect.left;
-              const y = lastY - rect.top;
-              el.style.setProperty('--mx', `${x}px`);
-              el.style.setProperty('--my', `${y}px`);
-              rafId = null;
-            });
+            updatePosition(e);
+            el.classList.add('is-spotlight-active');
+          },
+          { passive: true }
+        );
+
+        el.addEventListener('pointermove', updatePosition, { passive: true });
+
+        el.addEventListener(
+          'pointerleave',
+          () => {
+            el.classList.remove('is-spotlight-active');
           },
           { passive: true }
         );
       });
+    }
+
+    // Smooth scroll-triggered skill ring progress animation (respects reduced-motion)
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const ringCards = document.querySelectorAll<HTMLElement>('[data-skill-ring]');
+      ringCards.forEach((card) => {
+        const arc = card.querySelector<SVGCircleElement>('.skill-ring-arc');
+        const circumference = Number(card.dataset.circumference || '0');
+        if (arc && circumference > 0) {
+          arc.style.strokeDashoffset = `${circumference}`;
+        }
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const card = entry.target as HTMLElement;
+            const arc = card.querySelector<SVGCircleElement>('.skill-ring-arc');
+            const targetOffset = card.dataset.targetOffset;
+            if (arc && targetOffset !== undefined) {
+              arc.style.strokeDashoffset = targetOffset;
+            }
+            observer.unobserve(card);
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      ringCards.forEach((card) => observer.observe(card));
     }
   </script>
 </BaseLayout>

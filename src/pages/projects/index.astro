@@ -66,7 +66,9 @@ const statusBadgeStyles: Record<ProjectStatus, string> = {
         ) : project.previewUrl && (
           <div class="project-preview rounded-[14px] overflow-hidden border border-white/10 bg-black" aria-label={`${project.name} live website preview`}>
             <iframe src={project.previewUrl} title={`${project.name} live website preview`} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            <a class="preview-overlay" href={project.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} website in a new tab`}>Open live preview ↗</a>
+            <a class="preview-overlay" href={project.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} website in a new tab`}>
+              <span class="preview-overlay-label">Open Website ↗</span>
+            </a>
           </div>
         )}
         <div>
@@ -124,7 +126,7 @@ const statusBadgeStyles: Record<ProjectStatus, string> = {
           <a href={`/projects/${project.slug}`} class="btn-outline px-4 py-2 text-sm">View Project →</a>
           {project.websiteUrl && <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-4 py-2 text-sm">Visit Website ↗</a>}
           {project.repositoryUrl && <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn-orange px-4 py-2 text-sm">GitHub Repository ↗</a>}
-          {project.repositoryPending && <span class="btn-outline px-4 py-2 text-sm opacity-70" aria-label="GitHub repository URL awaiting confirmation">GitHub Repository — URL Awaiting</span>}
+          {project.downloadUrl && <a href={project.downloadUrl} target="_blank" rel="noopener noreferrer" aria-label={`Download ${project.name} from FR SHAH Digital Hub — opens in a new tab`} class="btn-outline px-4 py-2 text-sm">Download App ↗</a>}
           {project.releasesUrl && <a href={project.releasesUrl} target="_blank" rel="noopener noreferrer" class="btn-outline px-4 py-2 text-sm">View Releases ↗</a>}
         </div>
       </article>
@@ -189,8 +191,14 @@ const statusBadgeStyles: Record<ProjectStatus, string> = {
     .project-preview { position: relative; aspect-ratio: 16 / 8.5; }
     .project-preview iframe { width: 100%; height: 100%; border: 0; pointer-events: none; background: #111; }
     .project-preview img { display:block; }
-    .preview-overlay { position: absolute; inset: 0; display: grid; place-items: center; color: transparent; font-weight: 700; transition: color 350ms ease, background-color 350ms ease; }
-    .preview-overlay:hover, .preview-overlay:focus-visible { color: white; background: #0005; }
+    .preview-overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,0); transition: background-color 260ms ease, backdrop-filter 260ms ease; }
+    .preview-overlay-label { padding: 0.55rem 1.1rem; border-radius: 9999px; background: rgba(18,18,18,0.82); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-weight: 700; font-size: 0.875rem; opacity: 0; transform: translateY(6px); transition: opacity 260ms ease, transform 260ms ease; }
+    .project-preview:hover .preview-overlay, .preview-overlay:focus-visible { background: rgba(0,0,0,0.52); backdrop-filter: blur(2px); }
+    .project-preview:hover .preview-overlay-label, .preview-overlay:focus-visible .preview-overlay-label { opacity: 1; transform: translateY(0); }
+    @media (hover: none) {
+      .preview-overlay { background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 60%); }
+      .preview-overlay-label { opacity: 1; transform: translateY(0); font-size: 0.8rem; }
+    }
     @media (max-width: 640px) { .project-preview { aspect-ratio: 16 / 10; } }
   </style>
 </BaseLayout>

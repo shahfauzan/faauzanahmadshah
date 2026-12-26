@@ -73,13 +73,13 @@ export const personalSocials: SocialProfile[] = [
   {
     id: 'email',
     brand: 'personal',
-    name: 'Email',
+    name: 'Gmail',
     handle: PERSONAL_EMAIL,
     url: `mailto:${PERSONAL_EMAIL}`,
-    bgStyle: 'background-color: #EA4335;',
-    iconColor: '#FFFFFF',
+    bgStyle: 'background-color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2);',
+    iconColor: '#EA4335',
     homeFeatured: true,
-    ariaLabel: `Email Faauzan Ahmad Shah at ${PERSONAL_EMAIL}`,
+    ariaLabel: `Email Faauzan Ahmad Shah via Gmail (${PERSONAL_EMAIL})`,
   },
   {
     id: 'whatsapp',

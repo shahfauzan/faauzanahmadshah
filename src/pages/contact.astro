@@ -133,7 +133,18 @@ import {
     <div class="mt-12 pt-8 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
       <span>Prefer direct email?</span>
       <div class="flex items-center gap-3">
-        <a href={`mailto:${PERSONAL_EMAIL}`} class="text-light font-bold hover:text-orange-brand transition-colors">
+        <a
+          href={`mailto:${PERSONAL_EMAIL}`}
+          class="social-link-gmail inline-flex items-center gap-2 text-light font-bold hover:text-orange-brand transition-colors"
+          aria-label={`Email Faauzan Ahmad Shah via Gmail (${PERSONAL_EMAIL})`}
+        >
+          <svg class="gmail-svg shrink-0" width="20" height="15" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+            <path d="M1.636 18h3.818V8.727L0 4.636v11.728C0 17.267.733 18 1.636 18z" fill="#4285F4" />
+            <path d="M18.545 18h3.819c.903 0 1.636-.733 1.636-1.636V4.636l-5.455 4.091V18z" fill="#34A853" />
+            <path class="gmail-flap-right" d="M18.545 1.636v7.091L24 4.636V2.455c0-2.022-2.309-3.175-3.927-1.964l-1.528 1.145z" fill="#FBBC04" />
+            <path class="gmail-flap-center" d="M5.455 8.727V1.636L12 6.545l6.545-4.909v7.091L12 13.636 5.455 8.727z" fill="#EA4335" />
+            <path class="gmail-flap-left" d="M0 2.455v2.181l5.455 4.091V1.636L3.927.491C2.309-.72 0 .433 0 2.455z" fill="#C5221F" />
+          </svg>
           {PERSONAL_EMAIL}
         </a>
         <button
@@ -162,19 +173,19 @@ import {
     </svg>
   </a>
 
-  <script>
+  <script define:vars={{ recipientEmail: PERSONAL_EMAIL }}>
     const copyBtn = document.getElementById('copy-email');
     copyBtn?.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText('faauzanahmadshah@gmail.com');
+        await navigator.clipboard.writeText(recipientEmail);
         copyBtn.textContent = 'Copied!';
         setTimeout(() => (copyBtn.textContent = 'Copy'), 2000);
       } catch {
-        copyBtn.textContent = 'faauzanahmadshah@gmail.com';
+        copyBtn.textContent = recipientEmail;
       }
     });
 
-    const form = document.getElementById('contact-page-form') as HTMLFormElement | null;
+    const form = document.getElementById('contact-page-form');
     const status = document.getElementById('contact-status');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -188,12 +199,46 @@ import {
       }
       const data = new FormData(form);
       if (data.get('website')) return; // Honeypot triggered
+
+      const senderName = String(data.get('name') || '').trim();
+      const senderEmail = String(data.get('email') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const inquiryType = String(data.get('inquiryType') || 'General Inquiry').trim();
+      const message = String(data.get('message') || '').trim();
+
+      const subject = `[Portfolio] ${inquiryType} — from ${senderName}`;
+      const bodyLines = [
+        `Name: ${senderName}`,
+        `Email: ${senderEmail}`,
+        phone ? `Phone: ${phone}` : '',
+        `Inquiry Type: ${inquiryType}`,
+        '',
+        'Message:',
+        message,
+      ].filter((line, idx, arr) => line !== '' || arr[idx - 1] !== '');
+      const body = bodyLines.join('\n');
+
+      const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      // Open default mail client with prefilled draft
+      window.location.href = mailtoUrl;
+
       if (status) {
-        status.className = 'text-sm text-emerald-400';
-        status.textContent =
-          'Message validated (frontend preview only — live email/backend delivery will be implemented in Phase 2).';
+        status.className = 'text-sm text-orange-brand leading-relaxed';
+        status.replaceChildren();
+        const text = document.createTextNode(
+          'Your email app should open with your message prefilled. Nothing is sent automatically — please review and send it from your email client, or '
+        );
+        const gmailLink = document.createElement('a');
+        gmailLink.href = gmailUrl;
+        gmailLink.target = '_blank';
+        gmailLink.rel = 'noopener noreferrer';
+        gmailLink.className = 'underline font-bold hover:text-light';
+        gmailLink.textContent = 'open in Gmail web';
+        const period = document.createTextNode('.');
+        status.append(text, gmailLink, period);
       }
-      form.reset();
     });
   </script>
 </BaseLayout>

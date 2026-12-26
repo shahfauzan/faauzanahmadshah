@@ -13,14 +13,14 @@ export interface ProjectConfigItem {
   involvement: string; platforms: string[]; technologies: string[]; technologiesNote?: string;
   features: ProjectFeatureItem[]; extraSections?: ProjectDetailSection[]; developmentJourney: string[];
   challenges: string[]; futureDirection: string; screenshots: ProjectScreenshot[]; screenshotsNote: string;
-  websiteUrl: string; androidUrl: string; repositoryUrl: string; documentationUrl: string; releasesUrl?: string;
+  websiteUrl: string; androidUrl: string; repositoryUrl: string; documentationUrl: string; releasesUrl?: string; downloadUrl?: string;
   previewUrl?: string; previewImage?: string; iconUrl?: string; repositoryPending?: boolean; showFarmFamilySocials?: boolean; relatedProjects: string[]; accentLabel: string;
 }
 
 const emptyMedia: ProjectScreenshot[] = [];
-const defineProject = (p: Omit<ProjectConfigItem, 'websiteUrl'|'androidUrl'|'repositoryUrl'|'documentationUrl'|'releasesUrl'> & { linkKey: string }) => {
+const defineProject = (p: Omit<ProjectConfigItem, 'websiteUrl'|'androidUrl'|'repositoryUrl'|'documentationUrl'|'releasesUrl'|'downloadUrl'> & { linkKey: string }) => {
   const { linkKey, ...project } = p;
-  return { ...project, ...projectLinks[linkKey], repositoryPending: linkKey === 'fr-language-atlas' };
+  return { ...project, ...projectLinks[linkKey], repositoryPending: false };
 };
 
 // One source of truth powers cards, internal details, and all external actions.
@@ -68,9 +68,9 @@ export const projectsConfig: ProjectConfigItem[] = [
     solution:'A structured application for discovering language entries and comparing useful information.',
     involvement:'Product developer.', platforms:['Application'], technologies:[],
     features:[{label:'Searchable language reference',status:'Implemented'},{label:'Language discovery, categories, and filters',status:'Implemented'},{label:'Individual language information',status:'Implemented'},{label:'Language comparison and bookmarking',status:'Testing'},{label:'Offline structured data and PDF exports',status:'Testing'}],
-    developmentJourney:['The application is completed.','Its correct repository URL has not yet been supplied, so no external repository action is shown.'],
-    challenges:['Preserving the distinction between technology reference and translation.'], futureDirection:'Add the verified source repository link when supplied.',
-    screenshots:emptyMedia, screenshotsNote:'No verified app screenshot or source icon is present in this workspace. Repository URL is awaiting confirmation.',
+    developmentJourney:['The application is completed.','Source repository and official FR SHAH Digital Hub download page are linked directly.'],
+    challenges:['Preserving the distinction between technology reference and translation.'], futureDirection:'Continue refining language reference content and offline exports.',
+    screenshots:emptyMedia, screenshotsNote:'No verified app screenshot or source icon is present in this workspace. Official app downloads are served from FR SHAH Digital Hub.',
     relatedProjects:['fr-shah-digital-hub'], accentLabel:'Completed Reference App',
   }),
   defineProject({

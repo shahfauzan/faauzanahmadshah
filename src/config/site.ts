@@ -18,14 +18,14 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   fullName: 'Faauzan Ahmad Shah',
-  navbarBrand: 'Fauzan Shah',
+  navbarBrand: 'Faauzan Shah',
   footerBrand: 'Faauzan Ahmad Shah',
-  creatorBrand: 'Fauzan Shah | Figuring Out',
+  creatorBrand: 'Faauzan Shah | Figuring Out',
   productBrand: 'Farm Family',
   location: 'Nepal',
   tagline: 'Founder, Software Developer, Entrepreneur and Digital Creator based in Nepal.',
   description:
-    'Discover Faauzan Ahmad Shah — founder, software developer, entrepreneur, and digital creator building Farm Family and documenting his journey through Fauzan Shah | Figuring Out.',
+    'Discover Faauzan Ahmad Shah — founder, software developer, entrepreneur, and digital creator building Farm Family and documenting his journey through Faauzan Shah | Figuring Out.',
   email: 'faauzanahmadshah@gmail.com',
   whatsappNumber: '+977 9704201062',
   whatsappUrl: 'https://wa.me/9779704201062',
